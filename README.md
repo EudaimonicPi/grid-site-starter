@@ -1,0 +1,31 @@
+# Grid Site Starter
+
+A copyable Next.js starter for building personalized 3×3 grid websites. It contains only the reusable interface and example content—no original-site data, Firebase setup, or credentials.
+
+## Start locally
+
+```sh
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Build for production with `npm run build`, then serve the build with `npm start`.
+
+## Personalize it
+
+Edit `data/site.config.js`:
+
+- Set `title` and `subtitle`.
+- Update the `template` colors, fonts, aspect ratio, and grid dimensions.
+- Update the nine `cells` in the order you want them to appear. Each cell supports `id`, `title`, `color`, `description`, optional `image`, and optional `links`.
+- Put your own images in `public/` and use paths such as `/images/about.jpg`.
+
+The reusable grid and interaction are in `app/page.js`; its presentation styles are in `app/page.module.css`. Most sites only need edits to the config and their images.
+
+## Make your own repository
+
+1. Copy the `starter-template` folder to a new directory, or create a GitHub repository from this folder.
+2. If using GitHub, push the contents of this folder to a repository and enable **Template repository** in its repository settings. New sites can then be created with **Use this template**.
+3. Replace the demo wording, links, and colors, then deploy the new repo (for example, on Vercel).
+
+This starter is intentionally a Next.js app template rather than an npm package: each person's site gets its own copy of the infrastructure and can be customized independently. If you later want to centrally ship updates to every site, extract the renderer into a versioned package.

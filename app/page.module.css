@@ -1,0 +1,250 @@
+.site {
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 3.5rem);
+  color: #202923;
+  background: var(--page-background);
+}
+
+.header {
+  min-height: 150px;
+  margin: 0 auto 1.25rem;
+  padding: 1.2rem 1rem 1.5rem;
+  color: var(--header-text);
+  text-align: center;
+  background: var(--header-background);
+  border-radius: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.6rem;
+  color: var(--accent);
+  font: 700 0.7rem/1.2 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 4rem);
+  letter-spacing: -0.045em;
+}
+
+.subtitle {
+  margin: 0.5rem 0 0;
+  opacity: 0.82;
+}
+
+.gridWrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 3), minmax(0, 1fr));
+  gap: clamp(0.35rem, 1.2vw, 0.75rem);
+  width: min(100%, 900px);
+  aspect-ratio: var(--grid-ratio, 3 / 2);
+  padding: clamp(0.4rem, 1.2vw, 0.8rem);
+  background: var(--grid-line);
+  border-radius: 1.3rem;
+  box-shadow: 0 24px 60px #15251d24;
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(0.4rem, 2vw, 1.2rem);
+  color: #1d2a24;
+  text-align: center;
+  background: var(--tile-color, var(--cell-background));
+  border: 0;
+  border-radius: 0.85rem;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.cell:hover {
+  z-index: 1;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px #17251e24;
+}
+
+.cellId {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.7rem;
+  color: #17231f88;
+  font: 700 0.65rem/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.cellTitle {
+  z-index: 1;
+  font-size: clamp(0.9rem, 2.5vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.cellImage {
+  width: 55%;
+  max-height: 45%;
+  margin-top: 0.65rem;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.openHint {
+  margin-top: 0.65rem;
+  color: #17231fb0;
+  font: 600 clamp(0.55rem, 1.3vw, 0.75rem)/1 ui-sans-serif, system-ui, sans-serif;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.cell:hover .openHint,
+.cell:focus-visible .openHint {
+  opacity: 1;
+}
+
+.centerCell {
+  color: var(--center-text);
+  background: var(--center-background);
+}
+
+.centerCell .cellId {
+  color: #ffffff99;
+}
+
+.centerCell .openHint {
+  color: var(--accent);
+}
+
+.helper {
+  margin: 0;
+  color: #536058;
+  font: 500 0.85rem/1.4 ui-sans-serif, system-ui, sans-serif;
+}
+
+.backdrop {
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: #10181299;
+  backdrop-filter: blur(7px);
+}
+
+.dialog {
+  position: relative;
+  width: min(100%, 620px);
+  max-height: min(85vh, 700px);
+  overflow: auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background: var(--cell-background);
+  border-radius: 1.25rem;
+  box-shadow: 0 30px 100px #0005;
+}
+
+.close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.9rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: #26332b;
+  font-size: 1.8rem;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.dialog h2 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  letter-spacing: -0.04em;
+}
+
+.description {
+  margin: 1rem 0 0;
+  color: #49554d;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: inline-flex;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  color: #fff;
+  text-decoration: none;
+  background: var(--header-background);
+  border-radius: 999px;
+}
+
+.links a:hover {
+  background: color-mix(in srgb, var(--header-background) 82%, var(--accent));
+}
+
+@media (max-width: 600px) {
+  .site {
+    padding: 0.75rem;
+  }
+
+  .header {
+    min-height: 0;
+    margin-bottom: 0.75rem;
+    padding: 1rem 0.5rem 1.2rem;
+    border-radius: 0.9rem;
+  }
+
+  .grid {
+    width: 100%;
+    gap: 0.3rem;
+    padding: 0.35rem;
+    border-radius: 0.9rem;
+  }
+
+  .cell {
+    border-radius: 0.55rem;
+  }
+
+  .cellId {
+    top: 0.35rem;
+    left: 0.35rem;
+    font-size: 0.5rem;
+  }
+
+  .openHint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

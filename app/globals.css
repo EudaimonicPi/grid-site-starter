@@ -1,0 +1,30 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--page-background, #f4f2ed);
+  font-family: var(--site-font, Georgia, 'Times New Roman', serif);
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent, #e2a45c);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--accent, #e2a45c);
+  color: #17231f;
+}
