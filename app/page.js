@@ -180,7 +180,13 @@ const styleChoices = [
 
 export default function HomePage() {
   const [activeCell, setActiveCell] = useState(null)
+  const [activeCardIndex, setActiveCardIndex] = useState(0)
   const [selectedStyle, setSelectedStyle] = useState(null)
+
+  const openCell = (cell) => {
+    setActiveCell(cell)
+    setActiveCardIndex(0)
+  }
 
   if (!selectedStyle) {
     return (
@@ -228,6 +234,8 @@ export default function HomePage() {
       ? { ...siteConfig.template, ...ORIGINAL_TEMPLATE }
       : { ...siteConfig.template, centerBackground: ORIGINAL_CELL_COLORS.CC, centerText: '#ffffff' }
   const theme = themeStyle(template)
+  const modalCards = activeCell?.cards?.length ? activeCell.cards : activeCell ? [activeCell] : []
+  const isStackedDeck = selectedStyle === 'card-deck' && modalCards.length > 1
 
   return (
     <main className={styles.site} data-style={selectedStyle} style={theme}>
@@ -258,7 +266,7 @@ export default function HomePage() {
               key={cell.id}
               className={`${styles.cell} ${cell.id === 'CC' ? styles.centerCell : ''}`}
               style={{ '--tile-color': getCellColor(cell, selectedStyle, template) }}
-              onClick={() => setActiveCell(cell)}
+              onClick={() => openCell(cell)}
               aria-label={`Open ${cell.title}`}
             >
               <span className={styles.cellId}>{CARDINAL_LABELS[cell.id] || cell.id}</span>
@@ -279,31 +287,61 @@ export default function HomePage() {
           <section className={`${styles.dialog} ${selectedStyle === 'original' ? styles.roxaneDialog : ''}`} role="dialog" aria-modal="true" aria-labelledby="dialog-title">
             <button className={styles.close} onClick={() => setActiveCell(null)} aria-label="Close">×</button>
             <h2 id="dialog-title">{activeCell.title}</h2>
-            <div
-              className={`${styles.sampleCard} ${selectedStyle === 'original' ? styles.roxaneCard : selectedStyle === 'classic-grid' || selectedStyle === 'spaced-out' ? styles.ogCard : styles.givingCard}`}
-              style={{ '--card-color': getCellColor(activeCell, selectedStyle, template) }}
-            >
-              <div className={styles.sampleCardVisual}>
-                {activeCell.image
-                  ? <img src={activeCell.image} alt="" />
-                  : <span className={styles.sampleCardArtwork} aria-hidden="true"><SampleIcon cell={activeCell} /></span>}
-              </div>
-              <div className={styles.sampleCardContent}>
-                <h3>{activeCell.cardTitle || (activeCell.id === 'SE' ? 'Contact Me' : 'Explore this section')}</h3>
-                <p className={styles.description}>{activeCell.description}</p>
-                {activeCell.links?.length > 0 && (
-                  <ul className={styles.links}>
-                    {activeCell.links.map((link) => (
-                      <li key={`${link.label}-${link.href}`}>
-                        <a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
-                          {link.label}<span aria-hidden="true"> ↗</span>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
+            <div className={`${styles.cardDeck} ${isStackedDeck ? styles.stackedDeck : ''}`}>
+              {modalCards.map((card, index) => {
+                const isActive = index === activeCardIndex
+                const stackDepth = isActive ? 0 : Math.abs(index - activeCardIndex)
+                const cardData = { ...activeCell, ...card }
+
+                return (
+                  <article
+                    key={`${cardData.cardTitle || cardData.title || activeCell.id}-${index}`}
+                    className={`${styles.sampleCard} ${selectedStyle === 'original' ? styles.roxaneCard : selectedStyle === 'classic-grid' || selectedStyle === 'spaced-out' ? styles.ogCard : styles.givingCard} ${isActive ? styles.activeSampleCard : styles.stackedSampleCard}`}
+                    style={{
+                      '--card-color': getCellColor(activeCell, selectedStyle, template),
+                      '--stack-depth': stackDepth,
+                      zIndex: isActive ? modalCards.length + 1 : index + 1,
+                      transform: isStackedDeck && !isActive
+                        ? `translate(${stackDepth * 10}px, ${stackDepth * 10}px) rotate(${stackDepth * 1.25}deg)`
+                        : undefined,
+                    }}
+                    aria-hidden={!isActive}
+                  >
+                    {isActive && (
+                      <>
+                        <div className={styles.sampleCardVisual}>
+                          {cardData.image
+                            ? <img src={cardData.image} alt="" />
+                            : <span className={styles.sampleCardArtwork} aria-hidden="true"><SampleIcon cell={activeCell} /></span>}
+                        </div>
+                        <div className={styles.sampleCardContent}>
+                          <h3>{cardData.cardTitle || (activeCell.id === 'SE' ? 'Contact Me' : 'Explore this section')}</h3>
+                          <p className={styles.description}>{cardData.description}</p>
+                          {cardData.links?.length > 0 && (
+                            <ul className={styles.links}>
+                              {cardData.links.map((link) => (
+                                <li key={`${link.label}-${link.href}`}>
+                                  <a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer">
+                                    {link.label}<span aria-hidden="true"> ↗</span>
+                                  </a>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </>
+                    )}
+                  </article>
+                )
+              })}
             </div>
+            {modalCards.length > 1 && (
+              <nav className={styles.cardNavigation} aria-label="Modal cards">
+                <button type="button" onClick={() => setActiveCardIndex((activeCardIndex + modalCards.length - 1) % modalCards.length)} aria-label="Previous card">‹</button>
+                <span>Card {activeCardIndex + 1} of {modalCards.length}</span>
+                <button type="button" onClick={() => setActiveCardIndex((activeCardIndex + 1) % modalCards.length)} aria-label="Next card">›</button>
+              </nav>
+            )}
           </section>
         </div>
       )}

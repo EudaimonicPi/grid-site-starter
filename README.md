@@ -17,7 +17,7 @@ Edit `data/site.config.js`:
 
 - Set `title` and `subtitle`.
 - Update the `template` colors, fonts, aspect ratio, and grid dimensions.
-- Update the nine `cells` in the order you want them to appear. Each cell supports `id`, `title`, `color`, `description`, optional `image`, optional `links`, and optional `cardTitle` (the Roxane Somda card heading).
+- Update the nine `cells` in the order you want them to appear. Each cell supports `id`, `title`, `color`, `description`, optional `image`, optional `links`, and optional `cardTitle` (the Roxane Somda card heading). Add a `cards` array to a cell to give its modal multiple cards; each card can set `cardTitle`, `description`, `image`, and `links`. The example gives Work Now two cards.
 - Put your own images in `public/` and use paths such as `/images/about.jpg`.
 
 Visitors choose a visual style when they first open the site: Giving-AI, OG style, or Roxane Somda. The Roxane Somda choice recreates the black canvas, pastel framed grid tiles, Amatic headings, and presentation-style detail cards. A style switcher remains available in the site header.
