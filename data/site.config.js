@@ -28,7 +28,7 @@ export const siteConfig = {
         { cardTitle: 'Next Up', description: 'Add another current priority here.' },
       ],
     },
-    { id: 'NE', title: 'Writings', color: '#d9e1f2', description: 'Articles, essays, and ideas.', links: [{ label: 'Read more', href: 'https://example.com' }] },
+    { id: 'NE', title: 'Posts and Writing', color: '#d9e1f2', description: 'Articles, essays, and ideas.', links: [{ label: 'Read more', href: 'https://example.com' }] },
     { id: 'CW', title: 'Projects A', color: '#f0e3a9', description: 'Selected projects and things I have made.', links: [{ label: 'View projects', href: 'https://example.com' }] },
     { id: 'CC', title: 'Your Name', color: '#183b35', description: 'A one-line introduction goes here.' },
     { id: 'CE', title: 'Projects B', color: '#e8d5e3', description: 'Another collection of projects and things I have made.' },

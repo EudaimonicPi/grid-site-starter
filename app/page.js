@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import EditIcon from '@mui/icons-material/Edit'
 import LightbulbIcon from '@mui/icons-material/Lightbulb'
@@ -188,6 +188,28 @@ export default function HomePage() {
     setActiveCardIndex(0)
   }
 
+  useEffect(() => {
+    const cardCount = activeCell?.cards?.length || 0
+    if (cardCount < 2) return
+
+    const handleCardArrowKeys = (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return
+      if (event.target instanceof HTMLElement && event.target.isContentEditable) return
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target?.tagName)) return
+
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        setActiveCardIndex((index) => (index + cardCount - 1) % cardCount)
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        setActiveCardIndex((index) => (index + 1) % cardCount)
+      }
+    }
+
+    window.addEventListener('keydown', handleCardArrowKeys)
+    return () => window.removeEventListener('keydown', handleCardArrowKeys)
+  }, [activeCell])
+
   if (!selectedStyle) {
     return (
       <main className={styles.stylePicker}>
@@ -241,7 +263,16 @@ export default function HomePage() {
     <main className={styles.site} data-style={selectedStyle} style={theme}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>A Personal Grid Site</p>
-        <h1>{siteConfig.title}</h1>
+        <h1 className={selectedStyle === 'card-deck' ? styles.cardDeckTitle : ''}>
+          {siteConfig.title}
+          {selectedStyle === 'card-deck' && (
+            <span className={`${styles.cellCardStack} ${styles.titleCardStack}`} aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+          )}
+        </h1>
         <p className={styles.subtitle}>{siteConfig.subtitle}</p>
         <div className={styles.styleSwitcher} aria-label="Choose a visual style">
           <span>STYLE</span>
@@ -267,12 +298,14 @@ export default function HomePage() {
               className={`${styles.cell} ${cell.id === 'CC' ? styles.centerCell : ''}`}
               style={{ '--tile-color': getCellColor(cell, selectedStyle, template) }}
               onClick={() => openCell(cell)}
-              aria-label={`Open ${cell.title}`}
+              aria-label={`Open ${cell.title}${cell.cards?.length > 1 ? `, ${cell.cards.length} cards` : ''}`}
             >
               <span className={styles.cellId}>{CARDINAL_LABELS[cell.id] || cell.id}</span>
               <span className={styles.cellTitle}>{cell.title}</span>
               {cell.image && <img className={styles.cellImage} src={cell.image} alt="" />}
-              {!cell.image && <span className={styles.sampleArt} aria-hidden="true"><SampleIcon cell={cell} /></span>}
+              {!cell.image && (
+                <span className={styles.sampleArt} aria-hidden="true"><SampleIcon cell={cell} /></span>
+              )}
               <span className={styles.openHint}>Explore <span aria-hidden="true">↗</span></span>
             </button>
           ))}

@@ -303,10 +303,13 @@
   background: transparent;
 }
 
+.site[data-style='card-deck'] {
+  font-family: var(--font-open-sans), 'Open Sans', sans-serif;
+}
+
 .site[data-style='card-deck'] .header {
   color: #202923;
   background: transparent;
-  font-family: var(--font-open-sans), 'Open Sans', sans-serif;
 }
 
 .site[data-style='card-deck'] .eyebrow {
@@ -320,6 +323,47 @@
 
 .site[data-style='card-deck'] .header h1 {
   font-family: var(--font-open-sans), 'Open Sans', sans-serif;
+}
+
+.site[data-style='card-deck'] .cardDeckTitle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.35rem, 1.2vw, 0.8rem);
+}
+
+.titleCardStack {
+  width: clamp(2.25rem, 5.5vw, 3.5rem);
+  height: clamp(2rem, 4.5vw, 2.8rem);
+  flex: 0 0 clamp(2.25rem, 5.5vw, 3.5rem);
+  margin: 0;
+}
+
+.titleCardStack > span {
+  top: 9%;
+  left: 25%;
+  width: 55%;
+  height: 82%;
+}
+
+.titleCardStack > span:nth-child(1) {
+  transform: translateX(-0.35rem) rotate(-10deg);
+}
+
+.titleCardStack > span:nth-child(2) {
+  transform: translateX(-0.12rem) rotate(-4deg);
+}
+
+.titleCardStack > span:nth-child(3) {
+  transform: translateX(0.16rem) rotate(5deg);
+}
+
+.titleCardStack > span:last-child {
+  background:
+    linear-gradient(#26362e, #26362e) 0.3rem 0.45rem / 0.9rem 2px no-repeat,
+    linear-gradient(#26362e66, #26362e66) 0.3rem 0.75rem / 1rem 2px no-repeat,
+    linear-gradient(#26362e44, #26362e44) 0.3rem 1.05rem / 0.8rem 2px no-repeat,
+    #fffdf8;
 }
 
 .site[data-style='card-deck'] .styleSwitcher button {
@@ -465,6 +509,39 @@
   line-height: 1;
 }
 
+.cellCardStack {
+  position: relative;
+  display: block;
+  width: 4rem;
+  height: 3.5rem;
+  margin-top: 0.65rem;
+}
+
+.cellCardStack > span {
+  position: absolute;
+  top: 0.3rem;
+  left: 0.95rem;
+  width: 2.1rem;
+  height: 2.75rem;
+  background: #fffdf8;
+  border: 2px solid #26362e;
+  border-radius: 0.35rem;
+  box-shadow: 0 3px 5px #17251e30;
+  transition: filter 180ms ease;
+}
+
+.cellCardStack > span:last-child {
+  background:
+    linear-gradient(#26362e, #26362e) 0.38rem 0.55rem / 1.05rem 2px no-repeat,
+    linear-gradient(#26362e66, #26362e66) 0.38rem 0.9rem / 1.25rem 2px no-repeat,
+    linear-gradient(#26362e44, #26362e44) 0.38rem 1.25rem / 1rem 2px no-repeat,
+    #fffdf8;
+}
+
+.cell:hover .cellCardStack > span:last-child {
+  filter: brightness(0.96);
+}
+
 .site[data-style='original'] .sampleArt {
   z-index: 1;
   align-self: center;
@@ -486,7 +563,7 @@
 
 .site[data-style='original'] .centerCell .cellTitle {
   align-self: center;
-  margin: 0;
+  margin: 16% 0 0;
   font-size: clamp(1.4rem, 4.1vw, 3rem);
 }
 
@@ -551,7 +628,7 @@
   flex: 1;
   align-content: center;
   justify-items: center;
-  gap: 0;
+  gap: 0.6rem;
 }
 
 .grid {
@@ -643,7 +720,7 @@
 }
 
 .helper {
-  margin: 0;
+  margin: 0.15rem 0 0;
   color: #536058;
   font: 500 0.85rem/1.4 ui-sans-serif, system-ui, sans-serif;
 }
