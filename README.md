@@ -17,8 +17,10 @@ Edit `data/site.config.js`:
 
 - Set `title` and `subtitle`.
 - Update the `template` colors, fonts, aspect ratio, and grid dimensions.
-- Update the nine `cells` in the order you want them to appear. Each cell supports `id`, `title`, `color`, `description`, optional `image`, and optional `links`.
+- Update the nine `cells` in the order you want them to appear. Each cell supports `id`, `title`, `color`, `description`, optional `image`, optional `links`, and optional `cardTitle` (the Roxane Somda card heading).
 - Put your own images in `public/` and use paths such as `/images/about.jpg`.
+
+Visitors choose a visual style when they first open the site: Giving-AI, OG style, or Roxane Somda. The Roxane Somda choice recreates the black canvas, pastel framed grid tiles, Amatic headings, and presentation-style detail cards. A style switcher remains available in the site header.
 
 The reusable grid and interaction are in `app/page.js`; its presentation styles are in `app/page.module.css`. Most sites only need edits to the config and their images.
 
