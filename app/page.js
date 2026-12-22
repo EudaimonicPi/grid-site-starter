@@ -7,8 +7,8 @@ import LightbulbIcon from '@mui/icons-material/Lightbulb'
 import MailIcon from '@mui/icons-material/Mail'
 import MenuBookIcon from '@mui/icons-material/MenuBook'
 import PaletteIcon from '@mui/icons-material/Palette'
+import PersonIcon from '@mui/icons-material/Person'
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch'
-import SentimentSatisfiedIcon from '@mui/icons-material/SentimentSatisfied'
 import SpaIcon from '@mui/icons-material/Spa'
 import WavingHandIcon from '@mui/icons-material/WavingHand'
 import { siteConfig } from '@/data/site.config'
@@ -29,7 +29,7 @@ const themeStyle = (template) => ({
   '--grid-ratio': template.aspectRatio,
 })
 
-const OG_TEMPLATE = {
+const CLASSIC_GRID_TEMPLATE = {
   background: '#090b09',
   headerBackground: siteConfig.template.headerBackground,
   headerText: siteConfig.template.headerText,
@@ -44,13 +44,36 @@ const OG_TEMPLATE = {
   aspectRatio: '3 / 2',
 }
 
-const OG_CLASSIC_TEMPLATE = {
-  ...OG_TEMPLATE,
+const SPACED_OUT_TEMPLATE = {
+  ...CLASSIC_GRID_TEMPLATE,
   centerBackground: '#315d48',
   centerText: '#fffdf8',
 }
 
-const ROXANE_TEMPLATE = {
+const CARD_DECK_TEMPLATE = {
+  ...siteConfig.template,
+  background: '#edf3f8',
+  headerBackground: '#173a5e',
+  headerText: '#f8fbff',
+  gridLine: '#c9d8e6',
+  centerBackground: '#000000',
+  centerText: '#ffffff',
+  accent: '#4f7fa8',
+}
+
+const ON_A_MAT_CELL_COLORS = {
+  NW: '#69458f',
+  NC: '#a83f4b',
+  NE: '#986000',
+  CW: '#315f9a',
+  CC: '#000000',
+  CE: '#8c5b16',
+  SW: '#087a80',
+  SC: '#577d21',
+  SE: '#47733e',
+}
+
+const ORIGINAL_TEMPLATE = {
   background: '#000000',
   headerBackground: siteConfig.template.headerBackground,
   headerText: siteConfig.template.headerText,
@@ -65,7 +88,7 @@ const ROXANE_TEMPLATE = {
   aspectRatio: '3 / 2',
 }
 
-const ROXANE_CELL_COLORS = {
+const ORIGINAL_CELL_COLORS = {
   NW: '#b9a1d8',
   NC: '#ee9b9d',
   NE: '#ffd99c',
@@ -81,12 +104,44 @@ const SAMPLE_CELL_ICONS = {
   NW: WavingHandIcon,
   NC: MenuBookIcon,
   NE: EditIcon,
-  CW: SpaIcon,
-  CC: SentimentSatisfiedIcon,
+  CW: LightbulbIcon,
+  CC: PersonIcon,
   CE: LightbulbIcon,
   SW: PaletteIcon,
   SC: RocketLaunchIcon,
   SE: MailIcon,
+}
+
+const CARDINAL_LABELS = {
+  NW: 'NW',
+  NC: 'N',
+  NE: 'NE',
+  CW: 'W',
+  CC: ' ',
+  CE: 'E',
+  SW: 'SW',
+  SC: 'S',
+  SE: 'SE',
+}
+
+const getCellColor = (cell, style, template) => {
+  if (style === 'classic-grid' || style === 'spaced-out') {
+    return cell.id === 'CC' ? template.centerBackground : template.cellBackground
+  }
+
+  if (style === 'card-deck' && cell.id === 'CC') {
+    return template.centerBackground
+  }
+
+  if (style === 'original') {
+    return ORIGINAL_CELL_COLORS[cell.id] || ORIGINAL_CELL_COLORS.NW
+  }
+
+  if (style === 'on-a-mat') {
+    return ON_A_MAT_CELL_COLORS[cell.id] || ON_A_MAT_CELL_COLORS.NW
+  }
+
+  return cell.color || 'var(--cell-background)'
 }
 
 const getSampleIcon = (cell) => SAMPLE_CELL_ICONS[cell.id] || AutoAwesomeIcon
@@ -97,28 +152,28 @@ const SampleIcon = ({ cell }) => {
 
 const styleChoices = [
   {
-    id: 'giving-ai',
-    title: 'Giving-AI',
-    description: 'A warm, welcoming look with soft colors and rounded tiles.',
+    id: 'card-deck',
+    title: 'Card Deck',
+    description: 'A calm blue palette with soft colors and rounded tiles.',
   },
   {
-    id: 'giving-ai-classic',
-    title: 'Giving-AI Classic',
+    id: 'on-a-mat',
+    title: 'On a Mat',
     description: 'The original rounded, softly framed grid and warm header.',
   },
   {
-    id: 'og',
-    title: 'OG style',
+    id: 'classic-grid',
+    title: 'Classic Grid',
     description: 'Crisp black framing, white tiles, and a hand-drawn feel.',
   },
   {
-    id: 'og-classic',
-    title: 'OG Classic',
+    id: 'spaced-out',
+    title: 'Spaced Out',
     description: 'The earlier dark OG palette, with its green center tile.',
   },
   {
-    id: 'roxane',
-    title: 'Roxane Somda',
+    id: 'original',
+    title: 'Original',
     description: 'The original black canvas, pastel tile frames, hand-drawn headings, and presentation cards.',
   },
 ]
@@ -130,7 +185,7 @@ export default function HomePage() {
   if (!selectedStyle) {
     return (
       <main className={styles.stylePicker}>
-        <p className={styles.eyebrow}>A PERSONAL GRID SITE</p>
+        <p className={styles.eyebrow}>A Personal Grid Site</p>
         <h1>Choose your starting style</h1>
         <p className={styles.pickerIntro}>Pick a look for {siteConfig.title}. You can change it any time.</p>
         <div className={styles.styleChoices}>
@@ -141,7 +196,15 @@ export default function HomePage() {
               onClick={() => setSelectedStyle(choice.id)}
               aria-label={`Use ${choice.title} style`}
             >
-              <span className={`${styles.stylePreview} ${choice.id.startsWith('og') ? styles.ogPreview : choice.id === 'roxane' ? styles.roxanePreview : styles.givingPreview}`} aria-hidden="true">
+              <span className={`${styles.stylePreview} ${choice.id === 'card-deck'
+                ? styles.cardDeckPreview
+                : choice.id === 'on-a-mat'
+                  ? styles.onAMatPreview
+                  : choice.id === 'classic-grid'
+                    ? styles.classicGridPreview
+                    : choice.id === 'spaced-out'
+                      ? styles.spacedOutPreview
+                      : styles.originalPreview}`} aria-hidden="true">
                 {Array.from({ length: 9 }, (_, index) => <span key={index} />)}
               </span>
               <span className={styles.choiceTitle}>{choice.title}<span aria-hidden="true"> ↗</span></span>
@@ -153,19 +216,23 @@ export default function HomePage() {
     )
   }
 
-  const template = selectedStyle === 'og-classic'
-    ? { ...siteConfig.template, ...OG_CLASSIC_TEMPLATE }
-    : selectedStyle === 'og'
-    ? { ...siteConfig.template, ...OG_TEMPLATE }
-    : selectedStyle === 'roxane'
-      ? { ...siteConfig.template, ...ROXANE_TEMPLATE }
-      : { ...siteConfig.template, centerBackground: ROXANE_CELL_COLORS.CC, centerText: '#ffffff' }
+  const template = selectedStyle === 'card-deck'
+    ? CARD_DECK_TEMPLATE
+    : selectedStyle === 'on-a-mat'
+      ? CARD_DECK_TEMPLATE
+    : selectedStyle === 'spaced-out'
+    ? { ...siteConfig.template, ...SPACED_OUT_TEMPLATE }
+    : selectedStyle === 'classic-grid'
+    ? { ...siteConfig.template, ...CLASSIC_GRID_TEMPLATE }
+    : selectedStyle === 'original'
+      ? { ...siteConfig.template, ...ORIGINAL_TEMPLATE }
+      : { ...siteConfig.template, centerBackground: ORIGINAL_CELL_COLORS.CC, centerText: '#ffffff' }
   const theme = themeStyle(template)
 
   return (
     <main className={styles.site} data-style={selectedStyle} style={theme}>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>A PERSONAL GRID SITE</p>
+        <p className={styles.eyebrow}>A Personal Grid Site</p>
         <h1>{siteConfig.title}</h1>
         <p className={styles.subtitle}>{siteConfig.subtitle}</p>
         <div className={styles.styleSwitcher} aria-label="Choose a visual style">
@@ -190,17 +257,11 @@ export default function HomePage() {
             <button
               key={cell.id}
               className={`${styles.cell} ${cell.id === 'CC' ? styles.centerCell : ''}`}
-              style={{
-                '--tile-color': selectedStyle === 'og' || selectedStyle === 'og-classic'
-                  ? (cell.id === 'CC' ? template.centerBackground : template.cellBackground)
-                  : selectedStyle === 'roxane'
-                    ? (ROXANE_CELL_COLORS[cell.id] || ROXANE_CELL_COLORS.NW)
-                    : (ROXANE_CELL_COLORS[cell.id] || cell.color || 'var(--cell-background)'),
-              }}
+              style={{ '--tile-color': getCellColor(cell, selectedStyle, template) }}
               onClick={() => setActiveCell(cell)}
               aria-label={`Open ${cell.title}`}
             >
-              <span className={styles.cellId}>{cell.id}</span>
+              <span className={styles.cellId}>{CARDINAL_LABELS[cell.id] || cell.id}</span>
               <span className={styles.cellTitle}>{cell.title}</span>
               {cell.image && <img className={styles.cellImage} src={cell.image} alt="" />}
               {!cell.image && <span className={styles.sampleArt} aria-hidden="true"><SampleIcon cell={cell} /></span>}
@@ -212,15 +273,15 @@ export default function HomePage() {
       </section>
 
       {activeCell && (
-        <div className={`${styles.backdrop} ${selectedStyle === 'roxane' ? styles.roxaneBackdrop : ''}`} onMouseDown={(event) => {
+        <div className={`${styles.backdrop} ${selectedStyle === 'original' ? styles.roxaneBackdrop : ''}`} onMouseDown={(event) => {
           if (event.target === event.currentTarget) setActiveCell(null)
         }}>
-          <section className={`${styles.dialog} ${selectedStyle === 'roxane' ? styles.roxaneDialog : ''}`} role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <section className={`${styles.dialog} ${selectedStyle === 'original' ? styles.roxaneDialog : ''}`} role="dialog" aria-modal="true" aria-labelledby="dialog-title">
             <button className={styles.close} onClick={() => setActiveCell(null)} aria-label="Close">×</button>
             <h2 id="dialog-title">{activeCell.title}</h2>
             <div
-              className={`${styles.sampleCard} ${selectedStyle === 'roxane' ? styles.roxaneCard : selectedStyle.startsWith('og') ? styles.ogCard : styles.givingCard}`}
-              style={{ '--card-color': selectedStyle === 'roxane' ? ROXANE_CELL_COLORS[activeCell.id] || '#c7e7a6' : activeCell.color || template.accent }}
+              className={`${styles.sampleCard} ${selectedStyle === 'original' ? styles.roxaneCard : selectedStyle === 'classic-grid' || selectedStyle === 'spaced-out' ? styles.ogCard : styles.givingCard}`}
+              style={{ '--card-color': getCellColor(activeCell, selectedStyle, template) }}
             >
               <div className={styles.sampleCardVisual}>
                 {activeCell.image
