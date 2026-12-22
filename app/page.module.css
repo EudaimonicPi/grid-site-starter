@@ -538,6 +538,18 @@
     #fffdf8;
 }
 
+.gridCardStack > span:nth-child(1) {
+  transform: translate(-0.3rem, 0.08rem) rotate(-11deg);
+}
+
+.gridCardStack > span:nth-child(2) {
+  transform: translate(-0.12rem, 0.02rem) rotate(-4deg);
+}
+
+.gridCardStack > span:nth-child(3) {
+  transform: translate(0.12rem, 0.04rem) rotate(5deg);
+}
+
 .cell:hover .cellCardStack > span:last-child {
   filter: brightness(0.96);
 }
@@ -644,9 +656,32 @@
   box-shadow: none;
 }
 
+.cellFrame {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.stackedCellFrame {
+  z-index: 2;
+}
+
+.cellUnderCard {
+  position: absolute;
+  z-index: 0;
+  inset: 0.45rem 0.4rem -0.25rem;
+  background: #fffdf8;
+  border: 2px solid #26362e;
+  border-radius: 0.85rem;
+  box-shadow: 0 8px 14px #17251e30;
+}
+
 .cell {
   position: relative;
+  z-index: 1;
   display: flex;
+  width: 100%;
+  height: 100%;
   min-width: 0;
   min-height: 0;
   flex-direction: column;

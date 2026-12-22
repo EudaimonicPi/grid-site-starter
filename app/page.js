@@ -292,23 +292,33 @@ export default function HomePage() {
 
       <section className={styles.gridWrap} aria-label={`${siteConfig.title} site sections`}>
         <div className={styles.grid}>
-          {siteConfig.cells.map((cell) => (
-            <button
-              key={cell.id}
-              className={`${styles.cell} ${cell.id === 'CC' ? styles.centerCell : ''}`}
-              style={{ '--tile-color': getCellColor(cell, selectedStyle, template) }}
-              onClick={() => openCell(cell)}
-              aria-label={`Open ${cell.title}${cell.cards?.length > 1 ? `, ${cell.cards.length} cards` : ''}`}
-            >
-              <span className={styles.cellId}>{CARDINAL_LABELS[cell.id] || cell.id}</span>
-              <span className={styles.cellTitle}>{cell.title}</span>
-              {cell.image && <img className={styles.cellImage} src={cell.image} alt="" />}
-              {!cell.image && (
-                <span className={styles.sampleArt} aria-hidden="true"><SampleIcon cell={cell} /></span>
-              )}
-              <span className={styles.openHint}>Explore <span aria-hidden="true">↗</span></span>
-            </button>
-          ))}
+          {siteConfig.cells.map((cell) => {
+            const hasCardStack = selectedStyle === 'card-deck' && cell.cards?.length > 1
+
+            return (
+              <div
+                key={cell.id}
+                className={`${styles.cellFrame} ${hasCardStack ? styles.stackedCellFrame : ''}`}
+                style={{ '--tile-color': getCellColor(cell, selectedStyle, template) }}
+              >
+                {hasCardStack && <span className={styles.cellUnderCard} aria-hidden="true" />}
+                <button
+                  className={`${styles.cell} ${cell.id === 'CC' ? styles.centerCell : ''}`}
+                  onClick={() => openCell(cell)}
+                  aria-label={`Open ${cell.title}${cell.cards?.length > 1 ? `, ${cell.cards.length} cards` : ''}`}
+                >
+                  <span className={styles.cellId}>{CARDINAL_LABELS[cell.id] || cell.id}</span>
+                  <span className={styles.cellTitle}>{cell.title}</span>
+                  {cell.image ? (
+                    <img className={styles.cellImage} src={cell.image} alt="" />
+                  ) : (
+                    <span className={styles.sampleArt} aria-hidden="true"><SampleIcon cell={cell} /></span>
+                  )}
+                  <span className={styles.openHint}>Explore <span aria-hidden="true">↗</span></span>
+                </button>
+              </div>
+            )
+          })}
         </div>
         <p className={styles.helper}>Choose a square to explore</p>
       </section>

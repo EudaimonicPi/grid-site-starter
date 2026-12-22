@@ -26,6 +26,8 @@ export const siteConfig = {
       cards: [
         { cardTitle: 'Current Focus', description: 'What I am focused on right now.' },
         { cardTitle: 'Next Up', description: 'Add another current priority here.' },
+        { cardTitle: 'In Progress', description: 'A workstream currently taking shape.' },
+        { cardTitle: 'Recently Completed', description: 'A recent milestone or accomplishment.' },
       ],
     },
     { id: 'NE', title: 'Posts and Writing', color: '#d9e1f2', description: 'Articles, essays, and ideas.', links: [{ label: 'Read more', href: 'https://example.com' }] },
