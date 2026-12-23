@@ -17,10 +17,10 @@ Edit `data/site.config.js`:
 
 - Set `title` and `subtitle`.
 - Update the `template` colors, fonts, aspect ratio, and grid dimensions.
-- Update the nine `cells` in the order you want them to appear. Each cell supports `id`, `title`, `color`, `description`, optional `image`, optional `links`, and optional `cardTitle` (the Roxane Somda card heading).
+- Update the nine `cells` in the order you want them to appear. Each cell supports `id`, `title`, `color`, `description`, optional `image`, optional `links`, and optional `cardTitle` (the heading used on presentation-style cards). Add a `cards` array to a cell to give its modal multiple cards; each card can set `cardTitle`, `description`, `image`, and `links`. The example gives Work Now four cards.
 - Put your own images in `public/` and use paths such as `/images/about.jpg`.
 
-Visitors choose a visual style when they first open the site: Giving-AI, OG style, or Roxane Somda. The Roxane Somda choice recreates the black canvas, pastel framed grid tiles, Amatic headings, and presentation-style detail cards. A style switcher remains available in the site header.
+Visitors choose a visual style when they first open the site: **Simple** (rounded Card Deck layout with the original charcoal, white, and forest-green palette), **Spaced Out** (Card Deck layout in Sierra Leone flag colors), **Card Deck** (calm blue palette and rounded tiles), **On a Mat** (rounded, softly framed grid and warm header), **Classic Grid** (crisp black framing and white tiles), or **Comic** (black canvas, pastel tile frames, and presentation-style detail cards). A style switcher remains available in the site header.
 
 The reusable grid and interaction are in `app/page.js`; its presentation styles are in `app/page.module.css`. Most sites only need edits to the config and their images.
 
