@@ -152,7 +152,7 @@
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.17em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .site[data-style='periodic-table'] .header h1 {
@@ -1141,7 +1141,7 @@
   color: var(--accent);
   font: 700 0.7rem/1.2 ui-sans-serif, system-ui, sans-serif;
   letter-spacing: 0.18em;
-  text-transform: uppercase;
+  text-transform: none;
 }
 
 .header h1 {
