@@ -28,6 +28,20 @@
   font: 500 1rem/1.5 ui-sans-serif, system-ui, sans-serif;
 }
 
+.choiceGroup {
+  width: min(100%, 1120px);
+  margin-top: 1.5rem;
+}
+
+.groupHeading {
+  margin: 0 0 0.75rem;
+  color: #173a4b;
+  font: 700 0.8rem/1 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-align: left;
+  text-transform: uppercase;
+}
+
 .styleChoices {
   display: grid;
   width: min(100%, 1120px);
@@ -256,6 +270,52 @@
 .periodicTablePreview span:nth-child(7) { background: #88c6e8; }
 .periodicTablePreview span:nth-child(8) { background: #b5d9e9; }
 .periodicTablePreview span:nth-child(9) { background: #d7c2e8; }
+
+.gullahGeecheePreview {
+  gap: 2px;
+  padding: 5px;
+  background: #173a4b;
+  border: 2px solid #c99545;
+  border-radius: 0.3rem;
+}
+
+.gullahGeecheePreview span {
+  border: 1px solid #173a4b;
+  border-radius: 2px;
+}
+
+.gullahGeecheePreview span:nth-child(1) { background: #42634d; }
+.gullahGeecheePreview span:nth-child(2) { background: #d8c49b; }
+.gullahGeecheePreview span:nth-child(3) { background: #a9443b; }
+.gullahGeecheePreview span:nth-child(4) { background: #58758a; }
+.gullahGeecheePreview span:nth-child(5) { background: #315b43; }
+.gullahGeecheePreview span:nth-child(6) { background: #c99545; }
+.gullahGeecheePreview span:nth-child(7) { background: #a9443b; }
+.gullahGeecheePreview span:nth-child(8) { background: #59734c; }
+.gullahGeecheePreview span:nth-child(9) { background: #49677c; }
+
+.lawyerPreview {
+  gap: 2px;
+  padding: 5px;
+  background:
+    linear-gradient(135deg, transparent 0 42%, #fff 42% 45%, #000 45% 51%, #fff 51% 54%, transparent 54%),
+    linear-gradient(155deg, #006600 0 24%, #000 24% 76%, #bb0000 76% 100%);
+  border: 2px solid #006600;
+  border-radius: 0.2rem;
+}
+
+.lawyerPreview span {
+  border: 1px solid #000;
+  border-radius: 1px;
+  background: #fff;
+}
+
+.lawyerPreview span:nth-child(1),
+.lawyerPreview span:nth-child(7) { background: #006600; }
+.lawyerPreview span:nth-child(3),
+.lawyerPreview span:nth-child(6) { background: #000; }
+.lawyerPreview span:nth-child(5),
+.lawyerPreview span:nth-child(9) { background: #bb0000; }
 
 .choiceTitle {
   margin-top: 0.9rem;

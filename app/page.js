@@ -159,6 +159,32 @@ const PERIODIC_TABLE_TEMPLATE = {
   fontFamily: 'Arial, Helvetica, sans-serif',
 }
 
+const GULLAH_GEECHEE_TEMPLATE = {
+  ...siteConfig.template,
+  background: '#f2ead8',
+  headerBackground: '#173a4b',
+  headerText: '#fff8e9',
+  gridLine: '#173a4b',
+  cellBackground: '#d8c49b',
+  centerBackground: '#315b43',
+  centerText: '#fff8e9',
+  accent: '#c99545',
+  fontFamily: 'Georgia, "Times New Roman", serif',
+}
+
+const LAWYER_TEMPLATE = {
+  ...siteConfig.template,
+  background: '#000000',
+  headerBackground: '#000000',
+  headerText: '#ffffff',
+  gridLine: '#006600',
+  cellBackground: '#ffffff',
+  centerBackground: '#bb0000',
+  centerText: '#ffffff',
+  accent: '#006600',
+  fontFamily: '"Avenir Next", "Trebuchet MS", "Segoe UI", sans-serif',
+}
+
 const PERIODIC_TABLE_CELL_COLORS = {
   NW: '#b8d98b',
   NC: '#f2b4c3',
@@ -169,6 +195,30 @@ const PERIODIC_TABLE_CELL_COLORS = {
   SW: '#88c6e8',
   SC: '#b5d9e9',
   SE: '#d7c2e8',
+}
+
+const GULLAH_GEECHEE_CELL_COLORS = {
+  NW: '#42634d',
+  NC: '#d8c49b',
+  NE: '#a9443b',
+  CW: '#58758a',
+  CC: '#315b43',
+  CE: '#c99545',
+  SW: '#a9443b',
+  SC: '#59734c',
+  SE: '#49677c',
+}
+
+const LAWYER_CELL_COLORS = {
+  NW: '#006600',
+  NC: '#ffffff',
+  NE: '#000000',
+  CW: '#ffffff',
+  CC: '#bb0000',
+  CE: '#000000',
+  SW: '#006600',
+  SC: '#ffffff',
+  SE: '#bb0000',
 }
 
 const SAMPLE_CELL_ICONS = {
@@ -196,6 +246,14 @@ const CARDINAL_LABELS = {
 }
 
 const getCellColor = (cell, style, template) => {
+  if (style === 'gullah-geechee') {
+    return GULLAH_GEECHEE_CELL_COLORS[cell.id] || GULLAH_GEECHEE_CELL_COLORS.NW
+  }
+
+  if (style === 'lawyer') {
+    return LAWYER_CELL_COLORS[cell.id] || LAWYER_CELL_COLORS.NW
+  }
+
   if (style === 'periodic-table') {
     return PERIODIC_TABLE_CELL_COLORS[cell.id] || PERIODIC_TABLE_CELL_COLORS.NW
   }
@@ -278,11 +336,26 @@ const styleChoices = [
     description: 'A bright, scientific grid of element-like tiles, atomic numbers, and color-coded families.',
   },
   {
+    id: 'gullah-geechee',
+    group: 'custom',
+    title: 'Gullah Geechee',
+    description: 'A Pan-African palette with Lowcountry marsh greens, indigo tones, and sweetgrass-inspired woven details.',
+  },
+  {
+    id: 'lawyer',
+    group: 'custom',
+    title: 'Lawyer',
+    description: 'An editorial legal-office look using the Kenyan flag colors: green, black, red, and white.',
+  },
+  {
     id: 'spaced-out',
     title: 'Spaced Out',
     description: 'A playful orbital layout, with circular sections arranged around a central sun.',
   },
 ]
+
+const customStyleChoices = styleChoices.filter((choice) => choice.group === 'custom')
+const builtInStyleChoices = styleChoices.filter((choice) => choice.group !== 'custom')
 
 export default function HomePage() {
   const [activeCell, setActiveCell] = useState(null)
@@ -322,8 +395,10 @@ export default function HomePage() {
         <p className={`${styles.eyebrow} ${pickerStyles.pickerEyebrow}`}>A Personal Grid Site</p>
         <h1>Choose your starting style</h1>
         <p className={pickerStyles.pickerIntro}>Pick a look for {siteConfig.title}. You can change it any time.</p>
-        <div className={pickerStyles.styleChoices}>
-          {styleChoices.map((choice) => (
+        <section className={pickerStyles.choiceGroup} aria-labelledby="built-in-styles-heading">
+          <h2 id="built-in-styles-heading" className={pickerStyles.groupHeading}>Styles</h2>
+          <div className={pickerStyles.styleChoices}>
+            {builtInStyleChoices.map((choice) => (
             <button
               key={choice.id}
               className={pickerStyles.styleChoice}
@@ -342,6 +417,8 @@ export default function HomePage() {
                         ? pickerStyles.simplePreview
                         : choice.id === 'periodic-table'
                           ? pickerStyles.periodicTablePreview
+                        : choice.id === 'gullah-geechee'
+                          ? pickerStyles.gullahGeecheePreview
                         : choice.id === 'comic-2'
                           ? pickerStyles.comic2Preview
                         : pickerStyles.comicPreview}`} aria-hidden="true">
@@ -350,8 +427,30 @@ export default function HomePage() {
               <span className={pickerStyles.choiceTitle}>{choice.title}<span aria-hidden="true"> ↗</span></span>
               <span className={pickerStyles.choiceDescription}>{choice.description}</span>
             </button>
-          ))}
-        </div>
+            ))}
+          </div>
+        </section>
+        <section className={pickerStyles.choiceGroup} aria-labelledby="custom-styles-heading">
+          <h2 id="custom-styles-heading" className={pickerStyles.groupHeading}>Custom</h2>
+          <div className={pickerStyles.styleChoices}>
+            {customStyleChoices.map((choice) => (
+              <button
+                key={choice.id}
+                className={pickerStyles.styleChoice}
+                onClick={() => setSelectedStyle(choice.id)}
+                aria-label={`Use ${choice.title} style`}
+              >
+                <span className={`${pickerStyles.stylePreview} ${choice.id === 'gullah-geechee'
+                  ? pickerStyles.gullahGeecheePreview
+                  : pickerStyles.lawyerPreview}`} aria-hidden="true">
+                  {Array.from({ length: 9 }, (_, index) => <span key={index} />)}
+                </span>
+                <span className={pickerStyles.choiceTitle}>{choice.title}<span aria-hidden="true"> ↗</span></span>
+                <span className={pickerStyles.choiceDescription}>{choice.description}</span>
+              </button>
+            ))}
+          </div>
+        </section>
       </main>
     )
   }
@@ -368,6 +467,10 @@ export default function HomePage() {
     ? { ...siteConfig.template, ...CLASSIC_GRID_TEMPLATE }
     : selectedStyle === 'periodic-table'
       ? PERIODIC_TABLE_TEMPLATE
+    : selectedStyle === 'gullah-geechee'
+      ? GULLAH_GEECHEE_TEMPLATE
+    : selectedStyle === 'lawyer'
+      ? LAWYER_TEMPLATE
     : selectedStyle === 'comic'
       ? { ...siteConfig.template, ...COMIC_TEMPLATE }
       : selectedStyle === 'comic-2'
@@ -396,7 +499,19 @@ export default function HomePage() {
         <p className={styles.subtitle}>{siteConfig.subtitle}</p>
         <div className={styles.styleSwitcher} aria-label="Choose a visual style">
           <span>STYLE</span>
-          {styleChoices.map((choice) => (
+          {builtInStyleChoices.map((choice) => (
+            <button
+              key={choice.id}
+              type="button"
+              className={selectedStyle === choice.id ? styles.activeStyle : ''}
+              onClick={() => setSelectedStyle(choice.id)}
+              aria-pressed={selectedStyle === choice.id}
+            >
+              {choice.title}
+            </button>
+          ))}
+          <span className={styles.customStyleLabel}>CUSTOM</span>
+          {customStyleChoices.map((choice) => (
             <button
               key={choice.id}
               type="button"

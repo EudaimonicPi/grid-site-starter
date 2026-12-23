@@ -1119,6 +1119,14 @@
   opacity: 0.65;
 }
 
+.styleSwitcher > .customStyleLabel {
+  margin-left: 0.65rem;
+  padding-left: 0.65rem;
+  border-left: 1px solid currentColor;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+}
+
 .styleSwitcher button {
   padding: 0.4rem 0.7rem;
   color: var(--header-text);
@@ -1877,5 +1885,321 @@
   .openHint {
     display: none;
   }
+}
+
+/* Gullah Geechee-inspired Lowcountry palette and woven details */
+.site[data-style='gullah-geechee'] {
+  color: #173a4b;
+  background:
+    radial-gradient(ellipse at 50% -18%, #d2bd8c 0%, transparent 36rem),
+    repeating-linear-gradient(135deg, #173a4b08 0 1px, transparent 1px 14px),
+    #f2ead8;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.site[data-style='gullah-geechee'] .header {
+  padding: 1.1rem 1rem 1.25rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, #c9954526 18px 20px),
+    #173a4b;
+  border-top: 4px solid #a9443b;
+  border-bottom: 4px solid #315b43;
+  box-shadow: 0 5px 0 #c99545;
+}
+
+.site[data-style='gullah-geechee'] .eyebrow {
+  color: #e0bd79;
+}
+
+.site[data-style='gullah-geechee'] .header h1 {
+  color: #fff8e9;
+  font-family: Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.035em;
+}
+
+.site[data-style='gullah-geechee'] .subtitle {
+  color: #e3d8bd;
+}
+
+.site[data-style='gullah-geechee'] .grid {
+  gap: clamp(3px, 0.65vw, 7px);
+  padding: clamp(5px, 0.9vw, 10px);
+  background:
+    repeating-linear-gradient(0deg, #c995451f 0 2px, transparent 2px 8px),
+    #173a4b;
+  border: 2px solid #c99545;
+  box-shadow: 0 18px 42px #173a4b26;
+}
+
+.site[data-style='gullah-geechee'] .cell {
+  color: #fff8e9;
+  border: 1px solid #f2ead866;
+  border-radius: 0.2rem;
+  box-shadow: inset 0 0 0 3px #173a4b16;
+}
+
+.site[data-style='gullah-geechee'] .cell:hover {
+  filter: brightness(1.08);
+  box-shadow: inset 0 0 0 3px #fff8e955, 0 8px 18px #102d3a44;
+}
+
+.site[data-style='gullah-geechee'] .cellId {
+  color: #fff8e9c9;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.site[data-style='gullah-geechee'] .centerCell {
+  border: 3px solid #c99545;
+  box-shadow: inset 0 0 0 3px #173a4b33;
+}
+
+.site[data-style='gullah-geechee'] .sampleArt {
+  color: #fff8e9;
+  opacity: 0.16;
+}
+
+.site[data-style='gullah-geechee'] .openHint {
+  color: #fff8e9e6;
+}
+
+.site[data-style='gullah-geechee'] .helper {
+  color: #49677c;
+}
+
+.site[data-style='gullah-geechee'] .styleSwitcher button {
+  color: #173a4b;
+  background: #e5d7b8;
+  border-color: #c8b487;
+}
+
+.site[data-style='gullah-geechee'] .styleSwitcher button.activeStyle,
+.site[data-style='gullah-geechee'] .styleSwitcher button:hover {
+  color: #fff8e9;
+  background: #315b43;
+  border-color: #315b43;
+}
+
+.site[data-style='gullah-geechee'] .dialog {
+  color: #173a4b;
+  background:
+    repeating-linear-gradient(135deg, #173a4b08 0 1px, transparent 1px 12px),
+    #fffaf0;
+  border: 2px solid #c99545;
+}
+
+.site[data-style='gullah-geechee'] .dialog h2 {
+  color: #173a4b;
+}
+
+.site[data-style='gullah-geechee'] .sampleCard {
+  border-color: #c99545;
+}
+
+.site[data-style='gullah-geechee'] .links a {
+  color: #fff8e9;
+  background: #315b43;
+}
+
+.site[data-style='gullah-geechee'] .links a:hover {
+  background: #a9443b;
+}
+
+.site[data-style='gullah-geechee'] :focus-visible {
+  outline: 3px solid #c99545;
+  outline-offset: 3px;
+}
+
+/* Lawyer: formal editorial styling in Kenyan flag green, black, red, and parchment */
+.site[data-style='lawyer'] {
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 50% -18%, #00660044 0%, transparent 36rem),
+    repeating-linear-gradient(135deg, #00660018 0 2px, transparent 2px 22px),
+    #000;
+  font-family: var(--site-font);
+}
+
+.site[data-style='lawyer'] .header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 1rem 1rem 1.2rem;
+  background:
+    linear-gradient(155deg, transparent 0 46%, #bb000022 46% 52%, transparent 52%),
+    transparent;
+  border-top: 3px solid #006600;
+  border-bottom: 3px solid #bb0000;
+}
+
+.site[data-style='lawyer'] .eyebrow {
+  color: #fff;
+  letter-spacing: 0.2em;
+}
+
+.site[data-style='lawyer'] .header h1 {
+  color: #fff;
+  font-family: var(--site-font);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.site[data-style='lawyer'] .titleFragman {
+  display: none;
+}
+
+.site[data-style='lawyer'] .subtitle {
+  color: #fffc;
+  font-family: var(--site-font);
+  font-style: italic;
+}
+
+.site[data-style='lawyer'] .grid {
+  gap: 3px;
+  padding: clamp(5px, 0.8vw, 9px);
+  background:
+    repeating-linear-gradient(135deg, #006600 0 5px, #000 5px 10px, #fff 10px 12px, #bb0000 12px 17px, #000 17px 22px);
+  border: 1px solid #006600;
+  box-shadow: 0 18px 48px #0005;
+}
+
+.site[data-style='lawyer'] .cell {
+  color: #000;
+  border: 1px solid #fff;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 4px #ffffff38;
+}
+
+.site[data-style='lawyer'] .cell:hover {
+  z-index: 4;
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 4px #fff, 0 8px 18px #0008;
+}
+
+.site[data-style='lawyer'] .cellId {
+  color: #0009;
+  font-family: var(--site-font);
+}
+
+.site[data-style='lawyer'] .cell[data-cell-id='NW'],
+.site[data-style='lawyer'] .cell[data-cell-id='NE'],
+.site[data-style='lawyer'] .cell[data-cell-id='CC'],
+.site[data-style='lawyer'] .cell[data-cell-id='CE'],
+.site[data-style='lawyer'] .cell[data-cell-id='SW'],
+.site[data-style='lawyer'] .cell[data-cell-id='SE'] {
+  color: #fff;
+}
+
+.site[data-style='lawyer'] .cell[data-cell-id='NW'] .cellId,
+.site[data-style='lawyer'] .cell[data-cell-id='NE'] .cellId,
+.site[data-style='lawyer'] .cell[data-cell-id='CC'] .cellId,
+.site[data-style='lawyer'] .cell[data-cell-id='CE'] .cellId,
+.site[data-style='lawyer'] .cell[data-cell-id='SW'] .cellId,
+.site[data-style='lawyer'] .cell[data-cell-id='SE'] .cellId,
+.site[data-style='lawyer'] .cell[data-cell-id='NW'] .openHint,
+.site[data-style='lawyer'] .cell[data-cell-id='NE'] .openHint,
+.site[data-style='lawyer'] .cell[data-cell-id='CC'] .openHint,
+.site[data-style='lawyer'] .cell[data-cell-id='CE'] .openHint,
+.site[data-style='lawyer'] .cell[data-cell-id='SW'] .openHint,
+.site[data-style='lawyer'] .cell[data-cell-id='SE'] .openHint {
+  color: #fffc;
+}
+
+.site[data-style='lawyer'] .centerCell {
+  color: #fff;
+  border: 3px double #fff;
+  box-shadow: inset 0 0 0 3px #ffffff20;
+}
+
+.site[data-style='lawyer'] .centerCell .cellId {
+  color: #fffc;
+}
+
+.site[data-style='lawyer'] .sampleArt {
+  color: #000;
+  opacity: 0.16;
+}
+
+.site[data-style='lawyer'] .cell[data-cell-id='NW'] .sampleArt,
+.site[data-style='lawyer'] .cell[data-cell-id='NE'] .sampleArt,
+.site[data-style='lawyer'] .cell[data-cell-id='CC'] .sampleArt,
+.site[data-style='lawyer'] .cell[data-cell-id='CE'] .sampleArt,
+.site[data-style='lawyer'] .cell[data-cell-id='SW'] .sampleArt,
+.site[data-style='lawyer'] .cell[data-cell-id='SE'] .sampleArt {
+  color: #fff;
+}
+
+.site[data-style='lawyer'] .openHint {
+  color: #000;
+}
+
+.site[data-style='lawyer'] .centerCell .openHint {
+  color: #fff;
+}
+
+.site[data-style='lawyer'] .helper {
+  color: #fffc;
+}
+
+.site[data-style='lawyer'] .styleSwitcher button {
+  color: #fff;
+  background: #ffffff0b;
+  border-color: #fff8;
+}
+
+.site[data-style='lawyer'] .styleSwitcher button.activeStyle,
+.site[data-style='lawyer'] .styleSwitcher button:hover {
+  color: #fff;
+  background: #006600;
+  border-color: #006600;
+}
+
+.site[data-style='lawyer'] .dialog {
+  color: #000;
+  background: #fff;
+  border: 2px solid #006600;
+  border-radius: 0.2rem;
+}
+
+.site[data-style='lawyer'] .dialog h2 {
+  color: #000;
+}
+
+.site[data-style='lawyer'] .close {
+  color: #bb0000;
+}
+
+.site[data-style='lawyer'] .sampleCard {
+  border-color: #006600;
+  border-radius: 0.2rem;
+  box-shadow: 0 12px 30px #0003;
+}
+
+.site[data-style='lawyer'] .sampleCardContent {
+  background: #fff;
+}
+
+.site[data-style='lawyer'] .sampleCardContent h3 {
+  color: #000;
+  font-family: var(--site-font);
+}
+
+.site[data-style='lawyer'] .sampleCardContent .description {
+  color: #3f4852;
+  font-family: var(--site-font);
+}
+
+.site[data-style='lawyer'] .links a {
+  color: #fff;
+  background: #bb0000;
+  border-radius: 0.2rem;
+}
+
+.site[data-style='lawyer'] .links a:hover {
+  background: #006600;
+}
+
+.site[data-style='lawyer'] :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
 }
 
