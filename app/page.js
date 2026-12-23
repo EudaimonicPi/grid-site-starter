@@ -30,14 +30,14 @@ const themeStyle = (template) => ({
 })
 
 const CLASSIC_GRID_TEMPLATE = {
-  background: '#090b09',
-  headerBackground: siteConfig.template.headerBackground,
-  headerText: siteConfig.template.headerText,
-  gridLine: '#080a08',
-  cellBackground: '#fffdf8',
-  centerBackground: '#b9a1d8',
-  centerText: '#17231f',
-  accent: siteConfig.template.accent,
+  background: '#0072c6',
+  headerBackground: '#1eb53a',
+  headerText: '#ffffff',
+  gridLine: '#0072c6',
+  cellBackground: '#ffffff',
+  centerBackground: '#1eb53a',
+  centerText: '#fffdf8',
+  accent: '#1eb53a',
   fontFamily: siteConfig.template.fontFamily,
   columns: 3,
   rows: 3,
@@ -46,8 +46,26 @@ const CLASSIC_GRID_TEMPLATE = {
 
 const SPACED_OUT_TEMPLATE = {
   ...CLASSIC_GRID_TEMPLATE,
+  background: '#030407',
+  headerBackground: '#090b12',
+  headerText: '#f4f6ff',
+  gridLine: '#090b12',
+  cellBackground: '#263750',
+  centerBackground: '#ffc94a',
+  centerText: '#281b08',
+  accent: '#ffc94a',
+}
+
+const SIMPLE_TEMPLATE = {
+  ...CLASSIC_GRID_TEMPLATE,
+  background: '#090b09',
+  headerBackground: siteConfig.template.headerBackground,
+  headerText: siteConfig.template.headerText,
+  gridLine: '#080a08',
+  cellBackground: '#fffdf8',
   centerBackground: '#315d48',
   centerText: '#fffdf8',
+  accent: siteConfig.template.accent,
 }
 
 const CARD_DECK_TEMPLATE = {
@@ -73,7 +91,19 @@ const ON_A_MAT_CELL_COLORS = {
   SE: '#47733e',
 }
 
-const ORIGINAL_TEMPLATE = {
+const SPACED_OUT_CELL_COLORS = {
+  NW: '#737985',
+  NC: '#8e5a26',
+  NE: '#1d5c91',
+  CW: '#9b382f',
+  CC: '#ffc94a',
+  CE: '#9a5b2e',
+  SW: '#80652f',
+  SC: '#176d7d',
+  SE: '#263f8f',
+}
+
+const COMIC_TEMPLATE = {
   background: '#000000',
   headerBackground: siteConfig.template.headerBackground,
   headerText: siteConfig.template.headerText,
@@ -88,7 +118,7 @@ const ORIGINAL_TEMPLATE = {
   aspectRatio: '3 / 2',
 }
 
-const ORIGINAL_CELL_COLORS = {
+const COMIC_CELL_COLORS = {
   NW: '#b9a1d8',
   NC: '#ee9b9d',
   NE: '#ffd99c',
@@ -125,7 +155,11 @@ const CARDINAL_LABELS = {
 }
 
 const getCellColor = (cell, style, template) => {
-  if (style === 'classic-grid' || style === 'spaced-out') {
+  if (style === 'classic-grid' || style === 'spaced-out' || style === 'simple') {
+    if (style === 'spaced-out') {
+      return SPACED_OUT_CELL_COLORS[cell.id] || SPACED_OUT_CELL_COLORS.NW
+    }
+
     return cell.id === 'CC' ? template.centerBackground : template.cellBackground
   }
 
@@ -133,8 +167,8 @@ const getCellColor = (cell, style, template) => {
     return template.centerBackground
   }
 
-  if (style === 'original') {
-    return ORIGINAL_CELL_COLORS[cell.id] || ORIGINAL_CELL_COLORS.NW
+  if (style === 'comic') {
+    return COMIC_CELL_COLORS[cell.id] || COMIC_CELL_COLORS.NW
   }
 
   if (style === 'on-a-mat') {
@@ -152,9 +186,9 @@ const SampleIcon = ({ cell }) => {
 
 const styleChoices = [
   {
-    id: 'card-deck',
-    title: 'Card Deck',
-    description: 'A calm blue palette with soft colors and rounded tiles.',
+    id: 'simple',
+    title: 'Simple',
+    description: 'The Card Deck layout with the original dark green palette.',
   },
   {
     id: 'on-a-mat',
@@ -162,19 +196,24 @@ const styleChoices = [
     description: 'The original rounded, softly framed grid and warm header.',
   },
   {
+    id: 'card-deck',
+    title: 'Card Deck',
+    description: 'A calm blue palette with soft colors and rounded tiles.',
+  },
+  {
     id: 'classic-grid',
     title: 'Classic Grid',
     description: 'Crisp black framing, white tiles, and a hand-drawn feel.',
   },
   {
-    id: 'spaced-out',
-    title: 'Spaced Out',
-    description: 'The earlier dark OG palette, with its green center tile.',
+    id: 'comic',
+    title: 'Comic',
+    description: 'A black canvas, pastel tile frames, hand-drawn headings, and presentation cards.',
   },
   {
-    id: 'original',
-    title: 'Original',
-    description: 'The original black canvas, pastel tile frames, hand-drawn headings, and presentation cards.',
+    id: 'spaced-out',
+    title: 'Spaced Out',
+    description: 'A solar-system palette with circular planet tiles and a glowing sun.',
   },
 ]
 
@@ -232,7 +271,9 @@ export default function HomePage() {
                     ? styles.classicGridPreview
                     : choice.id === 'spaced-out'
                       ? styles.spacedOutPreview
-                      : styles.originalPreview}`} aria-hidden="true">
+                      : choice.id === 'simple'
+                        ? styles.simplePreview
+                        : styles.comicPreview}`} aria-hidden="true">
                 {Array.from({ length: 9 }, (_, index) => <span key={index} />)}
               </span>
               <span className={styles.choiceTitle}>{choice.title}<span aria-hidden="true"> ↗</span></span>
@@ -244,7 +285,9 @@ export default function HomePage() {
     )
   }
 
-  const template = selectedStyle === 'card-deck'
+  const template = selectedStyle === 'simple'
+    ? { ...siteConfig.template, ...SIMPLE_TEMPLATE }
+    : selectedStyle === 'card-deck'
     ? CARD_DECK_TEMPLATE
     : selectedStyle === 'on-a-mat'
       ? CARD_DECK_TEMPLATE
@@ -252,20 +295,20 @@ export default function HomePage() {
     ? { ...siteConfig.template, ...SPACED_OUT_TEMPLATE }
     : selectedStyle === 'classic-grid'
     ? { ...siteConfig.template, ...CLASSIC_GRID_TEMPLATE }
-    : selectedStyle === 'original'
-      ? { ...siteConfig.template, ...ORIGINAL_TEMPLATE }
-      : { ...siteConfig.template, centerBackground: ORIGINAL_CELL_COLORS.CC, centerText: '#ffffff' }
+    : selectedStyle === 'comic'
+      ? { ...siteConfig.template, ...COMIC_TEMPLATE }
+      : { ...siteConfig.template, centerBackground: COMIC_CELL_COLORS.CC, centerText: '#ffffff' }
   const theme = themeStyle(template)
   const modalCards = activeCell?.cards?.length ? activeCell.cards : activeCell ? [activeCell] : []
-  const isStackedDeck = selectedStyle === 'card-deck' && modalCards.length > 1
+  const isStackedDeck = ['card-deck', 'spaced-out'].includes(selectedStyle) && modalCards.length > 1
 
   return (
     <main className={styles.site} data-style={selectedStyle} style={theme}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>A Personal Grid Site</p>
-        <h1 className={selectedStyle === 'card-deck' ? styles.cardDeckTitle : ''}>
+        <h1 className={['card-deck', 'spaced-out', 'simple'].includes(selectedStyle) ? styles.cardDeckTitle : ''}>
           {siteConfig.title}
-          {selectedStyle === 'card-deck' && (
+          {['card-deck', 'spaced-out', 'simple'].includes(selectedStyle) && (
             <span className={`${styles.cellCardStack} ${styles.titleCardStack}`} aria-hidden="true">
               <span />
               <span />
@@ -301,9 +344,21 @@ export default function HomePage() {
                 className={`${styles.cellFrame} ${hasCardStack ? styles.stackedCellFrame : ''}`}
                 style={{ '--tile-color': getCellColor(cell, selectedStyle, template) }}
               >
-                {hasCardStack && <span className={styles.cellUnderCard} aria-hidden="true" />}
+                {hasCardStack && cell.cards.slice(1).map((card, index) => {
+                  const depth = cell.cards.length - index - 1
+
+                  return (
+                    <span
+                      key={`${card.cardTitle || card.title || cell.id}-stack-${index}`}
+                      className={styles.cellUnderCard}
+                      style={{ '--stack-depth': depth, zIndex: 0 }}
+                      aria-hidden="true"
+                    />
+                  )
+                })}
                 <button
                   className={`${styles.cell} ${cell.id === 'CC' ? styles.centerCell : ''}`}
+                  data-cell-id={cell.id}
                   onClick={() => openCell(cell)}
                   aria-label={`Open ${cell.title}${cell.cards?.length > 1 ? `, ${cell.cards.length} cards` : ''}`}
                 >
@@ -320,14 +375,16 @@ export default function HomePage() {
             )
           })}
         </div>
-        <p className={styles.helper}>Choose a square to explore</p>
+        <p className={styles.helper}>
+          {selectedStyle === 'spaced-out' ? 'Choose a planet to explore' : 'Choose a square to explore'}
+        </p>
       </section>
 
       {activeCell && (
-        <div className={`${styles.backdrop} ${selectedStyle === 'original' ? styles.roxaneBackdrop : ''}`} onMouseDown={(event) => {
+        <div className={`${styles.backdrop} ${selectedStyle === 'comic' ? styles.roxaneBackdrop : ''}`} onMouseDown={(event) => {
           if (event.target === event.currentTarget) setActiveCell(null)
         }}>
-          <section className={`${styles.dialog} ${selectedStyle === 'original' ? styles.roxaneDialog : ''}`} role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <section className={`${styles.dialog} ${selectedStyle === 'comic' ? styles.roxaneDialog : ''}`} role="dialog" aria-modal="true" aria-labelledby="dialog-title">
             <button className={styles.close} onClick={() => setActiveCell(null)} aria-label="Close">×</button>
             <h2 id="dialog-title">{activeCell.title}</h2>
             <div className={`${styles.cardDeck} ${isStackedDeck ? styles.stackedDeck : ''}`}>
@@ -339,9 +396,11 @@ export default function HomePage() {
                 return (
                   <article
                     key={`${cardData.cardTitle || cardData.title || activeCell.id}-${index}`}
-                    className={`${styles.sampleCard} ${selectedStyle === 'original' ? styles.roxaneCard : selectedStyle === 'classic-grid' || selectedStyle === 'spaced-out' ? styles.ogCard : styles.givingCard} ${isActive ? styles.activeSampleCard : styles.stackedSampleCard}`}
+                    className={`${styles.sampleCard} ${selectedStyle === 'comic' ? styles.roxaneCard : selectedStyle === 'classic-grid' ? styles.ogCard : selectedStyle === 'spaced-out' ? styles.spaceCard : styles.givingCard} ${isActive ? styles.activeSampleCard : styles.stackedSampleCard}`}
                     style={{
-                      '--card-color': getCellColor(activeCell, selectedStyle, template),
+                      '--card-color': ['simple', 'classic-grid', 'spaced-out'].includes(selectedStyle)
+                        ? template.centerBackground
+                        : getCellColor(activeCell, selectedStyle, template),
                       '--stack-depth': stackDepth,
                       zIndex: isActive ? modalCards.length + 1 : index + 1,
                       transform: isStackedDeck && !isActive
