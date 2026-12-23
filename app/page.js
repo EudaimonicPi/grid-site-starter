@@ -461,7 +461,7 @@ export default function HomePage() {
           })}
         </div>
         <p className={styles.helper}>
-          {selectedStyle === 'spaced-out' ? 'Choose a planet to explore' : selectedStyle === 'periodic-table' ? 'Choose an element to explore' : 'Choose a square to explore'}
+          {selectedStyle === 'spaced-out' ? 'Choose a planet to explore' : selectedStyle === 'periodic-table' ? 'Choose an element to explore' : 'Choose a cell to explore'}
         </p>
       </section>
 
