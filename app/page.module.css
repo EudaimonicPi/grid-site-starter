@@ -95,24 +95,67 @@
 
 .cardDeckPreview,
 .onAMatPreview {
-  background: #183b35;
+  background: #173a5e;
 }
+
+.onAMatPreview {
+  gap: 3px;
+  padding: 5px;
+  border-radius: 0.75rem;
+}
+
+.onAMatPreview span {
+  border-radius: 3px;
+}
+
+.onAMatPreview span:nth-child(1) { background: #69458f; }
+.onAMatPreview span:nth-child(2) { background: #a83f4b; }
+.onAMatPreview span:nth-child(3) { background: #986000; }
+.onAMatPreview span:nth-child(4) { background: #315f9a; }
+.onAMatPreview span:nth-child(5) { background: #000; }
+.onAMatPreview span:nth-child(6) { background: #8c5b16; }
+.onAMatPreview span:nth-child(7) { background: #087a80; }
+.onAMatPreview span:nth-child(8) { background: #577d21; }
+.onAMatPreview span:nth-child(9) { background: #47733e; }
+
+.cardDeckPreview {
+  gap: clamp(2px, 0.5vw, 4px);
+  padding: 5px;
+  background: #edf3f8;
+}
+
+.cardDeckPreview span {
+  border: 1px solid #fffdf8;
+  border-radius: 4px;
+}
+
+.cardDeckPreview span:nth-child(1) { background: #f1d5bb; }
+.cardDeckPreview span:nth-child(2) { background: #d8e5d9; }
+.cardDeckPreview span:nth-child(3) { background: #d9e1f2; }
+.cardDeckPreview span:nth-child(4) { background: #f0e3a9; }
+.cardDeckPreview span:nth-child(5) { background: #000; }
+.cardDeckPreview span:nth-child(6) { background: #e8d5e3; }
+.cardDeckPreview span:nth-child(7) { background: #d7e8e6; }
+.cardDeckPreview span:nth-child(8) { background: #f3d8d4; }
+.cardDeckPreview span:nth-child(9) { background: #e7dfc9; }
 
 .classicGridPreview {
   gap: 0;
-  padding: 0;
+  padding: 3px;
   background: #080a08;
   border-radius: 0.25rem;
+  box-shadow: inset 0 0 0 3px #080a08;
 }
 
 .classicGridPreview span {
-  border: 2px solid #080a08;
+  border: 1px solid #080a08;
   border-radius: 0;
   background: #fffdf8 !important;
 }
 
 .classicGridPreview span:nth-child(5) {
   background: #1eb53a !important;
+  border: 3px solid #080a08;
 }
 
 .spacedOutPreview {
@@ -266,10 +309,21 @@
   letter-spacing: -0.025em;
 }
 
+.site[data-style='classic-grid'] .grid {
+  gap: 0;
+  background: #080a08;
+  border: clamp(5px, 0.75vw, 8px) solid #080a08;
+}
+
 .site[data-style='classic-grid'] .cell {
-  border: clamp(0.9px, 0.225vw, 1.8px) solid #080a08;
+  border: 1px solid #080a08;
   border-radius: 0;
   transition: filter 180ms ease;
+}
+
+.site[data-style='classic-grid'] .centerCell {
+  z-index: 2;
+  border: clamp(4px, 0.65vw, 7px) solid #080a08;
 }
 
 .site[data-style='classic-grid'] .cell:hover {
@@ -364,7 +418,13 @@
 }
 
 .site[data-style='card-deck'] .cellId {
+  top: 1.05rem;
+  left: 1.05rem;
+  padding: 0.2rem 0.35rem;
   color: #17231f99;
+  background: color-mix(in srgb, var(--tile-color) 74%, #fffdf8);
+  border-radius: 999px;
+  font-size: 0.62rem;
 }
 
 .site[data-style='card-deck'] .openHint {
@@ -558,13 +618,18 @@
   font-family: var(--site-font), Georgia, 'Times New Roman', serif;
 }
 
-.site[data-style='card-deck'] .cardDeckTitle,
-.site[data-style='spaced-out'] .cardDeckTitle,
-.site[data-style='simple'] .cardDeckTitle {
+.titleWithIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: clamp(0.35rem, 1.2vw, 0.8rem);
+}
+
+.titleFragman {
+  width: clamp(3.25rem, 6vw, 4.75rem);
+  height: clamp(2.25rem, 4vw, 3rem);
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
 .titleCardStack {
@@ -977,14 +1042,9 @@
 .cellUnderCard {
   position: absolute;
   pointer-events: none;
-  inset: calc(var(--stack-depth) * 0.12rem) calc(var(--stack-depth) * 0.08rem) calc(var(--stack-depth) * -0.24rem);
+  inset: calc(var(--stack-depth) * 0.22rem) calc(var(--stack-depth) * 0.13rem) calc(var(--stack-depth) * -0.12rem);
   background-color: var(--tile-color, var(--cell-background));
-  background-image:
-    radial-gradient(circle, #ffffff70 0 1px, transparent 1.8px) 50% 50% / 1.15rem 1.15rem,
-    repeating-linear-gradient(45deg, transparent 0 9px, #ffffff42 9px 10px, transparent 10px 19px),
-    repeating-linear-gradient(-45deg, transparent 0 9px, #17231f12 9px 10px, transparent 10px 19px),
-    radial-gradient(ellipse at center, #ffffff25 0%, transparent 74%);
-  border: 2px solid color-mix(in srgb, var(--tile-color, #173a67) 70%, #fffdf8);
+  border: 2px solid #fffdf8;
   border-radius: 0.85rem;
   box-shadow: 0 4px 8px #17251e40;
 }
@@ -1055,6 +1115,7 @@
 }
 
 .centerCell {
+  z-index: 3;
   color: var(--center-text);
   background: var(--center-background);
 }
@@ -1168,7 +1229,31 @@
 }
 
 .site[data-style='card-deck'] .cardCorner {
-  display: none;
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.15rem 0.2rem;
+  color: color-mix(in srgb, var(--card-color) 45%, #17231f);
+  background: transparent;
+  font: 800 0.9rem/1 ui-sans-serif, system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.site[data-style='card-deck'] .cardCornerTop {
+  top: 0.8rem;
+  left: 0.8rem;
+}
+
+.site[data-style='card-deck'] .cardCornerBottom {
+  right: 0.8rem;
+  bottom: 0.8rem;
+  transform: rotate(180deg);
+}
+
+.site[data-style='card-deck'] .centerCard .cardCorner {
+  color: #fffdf8;
 }
 
 .site[data-style='card-deck'] .sampleCard {
@@ -1305,6 +1390,18 @@
   background: #e8efed;
 }
 
+.site[data-style='card-deck'] .cardNavigation button {
+  color: #fffdf8;
+  background: #263b34;
+  border: 1px solid #263b34;
+  box-shadow: 0 2px 6px #17251e24;
+}
+
+.site[data-style='card-deck'] .cardNavigation button:hover {
+  color: #fff;
+  background: #172923;
+}
+
 .sampleCardVisual {
   display: grid;
   min-height: 0;
@@ -1429,8 +1526,22 @@
   font: 500 clamp(0.9rem, 1.4vw, 1rem)/1.25 Arial, sans-serif;
 }
 
+.site[data-style='card-deck'] .sampleCardContent .links a {
+  color: #fffdf8;
+  background: #263b34;
+  border: 1px solid #263b34;
+  box-shadow: 0 2px 5px #17251e20;
+  text-decoration: none;
+}
+
 .sampleCardContent .links a:hover {
   filter: brightness(0.94);
+}
+
+.site[data-style='card-deck'] .sampleCardContent .links a:hover {
+  color: #fff;
+  background: #172923;
+  filter: none;
 }
 
 .givingCard {

@@ -203,12 +203,12 @@ const styleChoices = [
   {
     id: 'card-deck',
     title: 'Card Deck',
-    description: 'A light blue canvas, soft pastel tiles, and a contrasting center.',
+    description: 'A layered, tactile layout where sections open into browsable cards.',
   },
   {
     id: 'classic-grid',
     title: 'Classic Grid',
-    description: 'Bold black grid lines, white tiles, and a bright green center.',
+    description: 'A bold, structured layout with clear boundaries and a standout center tile.',
   },
   {
     id: 'comic',
@@ -218,7 +218,7 @@ const styleChoices = [
   {
     id: 'spaced-out',
     title: 'Spaced Out',
-    description: 'A solar-system palette with circular planet tiles and a glowing sun.',
+    description: 'A playful orbital layout, with circular sections arranged around a central sun.',
   },
 ]
 
@@ -311,14 +311,16 @@ export default function HomePage() {
     <main className={styles.site} data-style={selectedStyle} style={theme}>
       <header className={styles.header}>
         <p className={styles.eyebrow}>A Personal Grid Site</p>
-        <h1 className={['card-deck', 'spaced-out', 'simple'].includes(selectedStyle) ? styles.cardDeckTitle : ''}>
+        <h1 className={styles.titleWithIcon}>
           {siteConfig.title}
-          {['card-deck', 'spaced-out', 'simple'].includes(selectedStyle) && (
+          {selectedStyle === 'card-deck' ? (
             <span className={`${styles.cellCardStack} ${styles.titleCardStack}`} aria-hidden="true">
               <span />
               <span />
               <span />
             </span>
+          ) : (
+            <img className={styles.titleFragman} src="/white_new_fragman.png" alt="" aria-hidden="true" />
           )}
         </h1>
         <p className={styles.subtitle}>{siteConfig.subtitle}</p>
@@ -402,7 +404,7 @@ export default function HomePage() {
                 return (
                   <article
                     key={`${cardData.cardTitle || cardData.title || activeCell.id}-${index}`}
-                    className={`${styles.sampleCard} ${selectedStyle === 'comic' ? styles.roxaneCard : selectedStyle === 'classic-grid' ? styles.ogCard : selectedStyle === 'spaced-out' ? styles.spaceCard : styles.givingCard} ${isActive ? styles.activeSampleCard : styles.stackedSampleCard}`}
+                    className={`${styles.sampleCard} ${selectedStyle === 'comic' ? styles.roxaneCard : selectedStyle === 'classic-grid' ? styles.ogCard : selectedStyle === 'spaced-out' ? styles.spaceCard : styles.givingCard} ${selectedStyle === 'card-deck' && activeCell.id === 'CC' ? styles.centerCard : ''} ${isActive ? styles.activeSampleCard : styles.stackedSampleCard}`}
                     style={{
                       '--card-color': ['simple', 'classic-grid'].includes(selectedStyle)
                         ? template.centerBackground
