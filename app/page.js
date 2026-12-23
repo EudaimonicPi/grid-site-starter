@@ -11,6 +11,7 @@ import PersonIcon from '@mui/icons-material/Person'
 import RocketLaunchIcon from '@mui/icons-material/RocketLaunch'
 import SpaIcon from '@mui/icons-material/Spa'
 import WavingHandIcon from '@mui/icons-material/WavingHand'
+import { FaUserAstronaut } from 'react-icons/fa'
 import { siteConfig } from '@/data/site.config'
 import styles from './page.module.css'
 
@@ -179,7 +180,11 @@ const getCellColor = (cell, style, template) => {
 }
 
 const getSampleIcon = (cell) => SAMPLE_CELL_ICONS[cell.id] || AutoAwesomeIcon
-const SampleIcon = ({ cell }) => {
+const SampleIcon = ({ cell, style }) => {
+  if (cell.id === 'CC' && style === 'spaced-out') {
+    return <FaUserAstronaut />
+  }
+
   const Icon = getSampleIcon(cell)
   return <Icon fontSize="inherit" />
 }
@@ -188,22 +193,22 @@ const styleChoices = [
   {
     id: 'simple',
     title: 'Simple',
-    description: 'The Card Deck layout with the original dark green palette.',
+    description: 'A clean, minimal layout with a charcoal backdrop and forest-green center.',
   },
   {
     id: 'on-a-mat',
     title: 'On a Mat',
-    description: 'The original rounded, softly framed grid and warm header.',
+    description: 'Colorful rounded tiles sit on a deep-blue mat beneath a bold header.',
   },
   {
     id: 'card-deck',
     title: 'Card Deck',
-    description: 'A calm blue palette with soft colors and rounded tiles.',
+    description: 'A light blue canvas, soft pastel tiles, and a contrasting center.',
   },
   {
     id: 'classic-grid',
     title: 'Classic Grid',
-    description: 'Crisp black framing, white tiles, and a hand-drawn feel.',
+    description: 'Bold black grid lines, white tiles, and a bright green center.',
   },
   {
     id: 'comic',
@@ -367,7 +372,7 @@ export default function HomePage() {
                   {cell.image ? (
                     <img className={styles.cellImage} src={cell.image} alt="" />
                   ) : (
-                    <span className={styles.sampleArt} aria-hidden="true"><SampleIcon cell={cell} /></span>
+                    <span className={styles.sampleArt} aria-hidden="true"><SampleIcon cell={cell} style={selectedStyle} /></span>
                   )}
                   <span className={styles.openHint}>Explore <span aria-hidden="true">↗</span></span>
                 </button>
@@ -392,13 +397,14 @@ export default function HomePage() {
                 const isActive = index === activeCardIndex
                 const stackDepth = isActive ? 0 : Math.abs(index - activeCardIndex)
                 const cardData = { ...activeCell, ...card }
+                const cardSuit = CARDINAL_LABELS[activeCell.id]?.trim() || activeCell.id
 
                 return (
                   <article
                     key={`${cardData.cardTitle || cardData.title || activeCell.id}-${index}`}
                     className={`${styles.sampleCard} ${selectedStyle === 'comic' ? styles.roxaneCard : selectedStyle === 'classic-grid' ? styles.ogCard : selectedStyle === 'spaced-out' ? styles.spaceCard : styles.givingCard} ${isActive ? styles.activeSampleCard : styles.stackedSampleCard}`}
                     style={{
-                      '--card-color': ['simple', 'classic-grid', 'spaced-out'].includes(selectedStyle)
+                      '--card-color': ['simple', 'classic-grid'].includes(selectedStyle)
                         ? template.centerBackground
                         : getCellColor(activeCell, selectedStyle, template),
                       '--stack-depth': stackDepth,
@@ -411,10 +417,16 @@ export default function HomePage() {
                   >
                     {isActive && (
                       <>
+                        {selectedStyle === 'card-deck' && (
+                          <>
+                            <span className={`${styles.cardCorner} ${styles.cardCornerTop}`}>{cardSuit}</span>
+                            <span className={`${styles.cardCorner} ${styles.cardCornerBottom}`} aria-hidden="true">{cardSuit}</span>
+                          </>
+                        )}
                         <div className={styles.sampleCardVisual}>
                           {cardData.image
                             ? <img src={cardData.image} alt="" />
-                            : <span className={styles.sampleCardArtwork} aria-hidden="true"><SampleIcon cell={activeCell} /></span>}
+                            : <span className={styles.sampleCardArtwork} aria-hidden="true"><SampleIcon cell={activeCell} style={selectedStyle} /></span>}
                         </div>
                         <div className={styles.sampleCardContent}>
                           <h3>{cardData.cardTitle || (activeCell.id === 'SE' ? 'Contact Me' : 'Explore this section')}</h3>

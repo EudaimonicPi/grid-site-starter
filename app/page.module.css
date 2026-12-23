@@ -220,7 +220,7 @@
 
 .site[data-style='spaced-out'] {
   color: #f4f6ff;
-  background:
+  --space-background:
     radial-gradient(1.5px 1.5px at 7% 14%, #fff 99%, transparent),
     radial-gradient(1px 1px at 15% 72%, #ffffffdd 99%, transparent),
     radial-gradient(2px 2px at 22% 34%, #fff 99%, transparent),
@@ -237,6 +237,7 @@
     radial-gradient(1px 1px at 4% 48%, #ffffffcc 99%, transparent),
     radial-gradient(ellipse at 50% -20%, #34301c 0%, transparent 42rem),
     #030407;
+  background: var(--space-background);
 }
 
 .site[data-style='simple'] {
@@ -332,6 +333,81 @@
   background: transparent;
 }
 
+.site[data-style='card-deck'] .cell {
+  color: #1d2a24;
+  background-color: var(--tile-color, var(--cell-background));
+  background-image: none;
+  box-shadow: inset 0 0 0 1px #ffffff24;
+}
+
+.site[data-style='card-deck'] .cell::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0.65rem;
+  content: '';
+  border: 1px solid #ffffffa8;
+  border-radius: 0.65rem;
+  box-shadow: inset 0 0 0 2px #ffffff88;
+  pointer-events: none;
+}
+
+.site[data-style='card-deck'] .cell::after {
+  content: none;
+}
+
+.site[data-style='card-deck'] .cellTitle,
+.site[data-style='card-deck'] .sampleArt,
+.site[data-style='card-deck'] .cellImage,
+.site[data-style='card-deck'] .cellId,
+.site[data-style='card-deck'] .openHint {
+  z-index: 1;
+}
+
+.site[data-style='card-deck'] .cellId {
+  color: #17231f99;
+}
+
+.site[data-style='card-deck'] .openHint {
+  color: #17231fb0;
+}
+
+.site[data-style='card-deck'] .centerCell {
+  color: #fffdf8;
+  background-color: var(--tile-color, var(--center-background));
+  background-image: none;
+}
+
+.site[data-style='card-deck'] .centerCell .cellId,
+.site[data-style='card-deck'] .centerCell .openHint {
+  color: #ffffffb0;
+}
+
+.site[data-style='card-deck'] .sampleArt {
+  display: grid;
+  width: clamp(3.2rem, 7vw, 5.3rem);
+  aspect-ratio: 1;
+  place-items: center;
+  margin-top: 0.65rem;
+  padding: 0.75rem;
+  color: color-mix(in srgb, var(--tile-color) 52%, #263b34);
+  background:
+    radial-gradient(circle at center, #fffdf8 0 35%, transparent 36%),
+    color-mix(in srgb, var(--tile-color) 78%, #fffdf8);
+  border: 2px solid #fffdf8;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tile-color) 48%, #fffdf8), 0 4px 12px #17251e20;
+  font-size: clamp(1.4rem, 3vw, 2.15rem);
+  line-height: 1;
+}
+
+.site[data-style='card-deck'] .centerCell .sampleArt {
+  color: #263b34;
+  background:
+    radial-gradient(circle at center, #fffdf8 0 35%, transparent 36%),
+    #315442;
+  box-shadow: 0 0 0 2px #ffffffa8, 0 4px 12px #0003;
+}
+
 .site[data-style='card-deck'],
 .site[data-style='spaced-out'],
 .site[data-style='simple'] {
@@ -416,7 +492,13 @@
 }
 
 .site[data-style='spaced-out'] .openHint {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  margin: 0;
   color: #fff;
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 
 .site[data-style='simple'] .header {
@@ -424,29 +506,14 @@
   background: transparent;
 }
 
-.site[data-style='spaced-out'] .dialog,
 .site[data-style='simple'] .dialog {
   color: #202923;
 }
 
 .site[data-style='spaced-out'] .dialog {
   color: #fff;
-  background:
-    radial-gradient(1px 1px at 12% 18%, #ffffffcc 99%, transparent),
-    radial-gradient(1px 1px at 78% 12%, #ffffffaa 99%, transparent),
-    radial-gradient(1px 1px at 88% 68%, #ffffffbb 99%, transparent),
-    radial-gradient(1px 1px at 24% 82%, #ffffff99 99%, transparent),
-    radial-gradient(ellipse at 50% 0%, #151b2d 0%, #030407 72%);
-  border: 1px solid #a9c2e533;
-  box-shadow: 0 30px 100px #000c, 0 0 40px #75e1ff18;
-}
-
-.site[data-style='spaced-out'] .dialog > h2 {
-  color: #fff;
-}
-
-.site[data-style='spaced-out'] .close {
-  color: #fff;
+  background: var(--space-background);
+  border: 1px solid #ffffff35;
 }
 
 .site[data-style='card-deck'] .eyebrow {
@@ -911,10 +978,15 @@
   position: absolute;
   pointer-events: none;
   inset: calc(var(--stack-depth) * 0.12rem) calc(var(--stack-depth) * 0.08rem) calc(var(--stack-depth) * -0.24rem);
-  background: #fffdf8;
-  border: 2px solid #26362e;
+  background-color: var(--tile-color, var(--cell-background));
+  background-image:
+    radial-gradient(circle, #ffffff70 0 1px, transparent 1.8px) 50% 50% / 1.15rem 1.15rem,
+    repeating-linear-gradient(45deg, transparent 0 9px, #ffffff42 9px 10px, transparent 10px 19px),
+    repeating-linear-gradient(-45deg, transparent 0 9px, #17231f12 9px 10px, transparent 10px 19px),
+    radial-gradient(ellipse at center, #ffffff25 0%, transparent 74%);
+  border: 2px solid color-mix(in srgb, var(--tile-color, #173a67) 70%, #fffdf8);
   border-radius: 0.85rem;
-  box-shadow: 0 4px 8px #17251e24;
+  box-shadow: 0 4px 8px #17251e40;
 }
 
 .cell {
@@ -1080,6 +1152,7 @@
 }
 
 .sampleCard {
+  position: relative;
   display: flex;
   width: min(100%, 390px);
   height: min(68vh, 430px);
@@ -1092,6 +1165,102 @@
   border: 3px solid var(--card-color);
   border-radius: 14px;
   box-shadow: 0 12px 35px #16251d20;
+}
+
+.site[data-style='card-deck'] .cardCorner {
+  display: none;
+}
+
+.site[data-style='card-deck'] .sampleCard {
+  color: #202923;
+  background-color: var(--card-color, #d8e5d9);
+  background-image:
+    radial-gradient(#ffffff55 0.55px, transparent 0.8px),
+    linear-gradient(135deg, color-mix(in srgb, var(--card-color) 90%, #fffdf8), var(--card-color));
+  background-position: 0 0, 0 0;
+  background-size: 8px 8px, auto;
+  border: 5px solid color-mix(in srgb, var(--card-color) 78%, #fffdf8);
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--card-color) 62%, #fffdf8), 0 18px 42px #16251d30;
+}
+
+.site[data-style='spaced-out'] .spaceCard {
+  color: #fff;
+  background: var(--space-background);
+  border: 1px solid #ffffff55;
+  box-shadow: 0 12px 35px #0009, inset 0 0 0 1px #ffffff12;
+}
+
+.site[data-style='spaced-out'] .spaceCard .sampleCardContent {
+  color: #fff;
+  background: var(--space-background);
+}
+
+.site[data-style='spaced-out'] .spaceCard .sampleCardVisual {
+  position: relative;
+  flex-basis: 48%;
+  background:
+    radial-gradient(1.5px 1.5px at 18% 20%, #fff 99%, transparent),
+    radial-gradient(1px 1px at 78% 32%, #ffffffcc 99%, transparent),
+    radial-gradient(1px 1px at 63% 78%, #ffffffbb 99%, transparent),
+    radial-gradient(circle at 50% 58%, color-mix(in srgb, var(--card-color) 35%, #070a13) 0%, #13182a 32%, #070a13 75%);
+}
+
+.site[data-style='spaced-out'] .spaceCard .sampleCardVisual::before {
+  position: absolute;
+  width: 55%;
+  aspect-ratio: 1.8;
+  content: '';
+  border: 1px solid color-mix(in srgb, var(--card-color) 75%, transparent);
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--card-color) 25%, transparent);
+}
+
+.site[data-style='spaced-out'] .spaceCard .sampleCardVisual img,
+.site[data-style='spaced-out'] .spaceCard .sampleCardArtwork {
+  z-index: 1;
+  border-color: #fff;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--card-color) 60%, transparent);
+}
+
+.site[data-style='spaced-out'] .spaceCard .sampleCardArtwork {
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--card-color) 40%, #fff), var(--card-color) 58%, color-mix(in srgb, var(--card-color) 65%, #000));
+}
+
+.site[data-style='spaced-out'] .spaceCard .sampleCardContent h3,
+.site[data-style='spaced-out'] .spaceCard .sampleCardContent .description {
+  color: #fff;
+}
+
+.site[data-style='spaced-out'] .close,
+.site[data-style='spaced-out'] .dialog h2 {
+  color: #fff;
+}
+
+.site[data-style='spaced-out'] .cardNavigation {
+  color: #fff;
+}
+
+.site[data-style='spaced-out'] .cardNavigation button {
+  color: #fff;
+  background: #10141e;
+  border-color: #ffffff55;
+}
+
+.site[data-style='spaced-out'] .cardNavigation button:hover {
+  background: #263750;
+}
+
+.site[data-style='card-deck'] .sampleCard::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0.55rem;
+  content: '';
+  border: 1px solid color-mix(in srgb, var(--card-color) 54%, #fffdf8);
+  border-radius: 13px;
+  pointer-events: none;
 }
 
 .stackedDeck .sampleCard {
@@ -1136,27 +1305,23 @@
   background: #e8efed;
 }
 
-.site[data-style='spaced-out'] .cardNavigation {
-  color: #fff;
-}
-
-.site[data-style='spaced-out'] .cardNavigation button {
-  color: #fff;
-  background: #111a2b;
-  border-color: #75e1ff66;
-}
-
-.site[data-style='spaced-out'] .cardNavigation button:hover {
-  background: #243754;
-}
-
 .sampleCardVisual {
   display: grid;
   min-height: 0;
-  flex: 0 0 45%;
+  flex: 0 0 42%;
   place-items: center;
   overflow: hidden;
   background: var(--card-color);
+}
+
+.site[data-style='card-deck'] .sampleCardVisual {
+  flex-basis: 44%;
+  background-color: color-mix(in srgb, var(--card-color) 88%, #fffdf8);
+  background-image:
+    radial-gradient(#ffffff99 0.6px, transparent 0.9px),
+    linear-gradient(145deg, color-mix(in srgb, var(--card-color) 82%, #fffdf8), color-mix(in srgb, var(--card-color) 94%, #fffdf8));
+  background-size: 7px 7px, auto;
+  border-bottom: 1px solid color-mix(in srgb, var(--card-color) 58%, #fffdf8);
 }
 
 .sampleCardVisual img {
@@ -1185,6 +1350,20 @@
   font-weight: 700;
 }
 
+.site[data-style='card-deck'] .sampleCardArtwork,
+.site[data-style='card-deck'] .sampleCardVisual img {
+  width: min(42%, 132px);
+  max-height: 72%;
+  aspect-ratio: 1;
+  padding: 0.7rem;
+  color: #263b34;
+  background: #fffdf8;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px #17251e14;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+}
+
 .sampleCardContent {
   display: flex;
   min-height: 0;
@@ -1194,6 +1373,32 @@
   padding: 0.9rem 1rem 1rem;
   background: #fff;
   text-align: left;
+}
+
+.site[data-style='card-deck'] .sampleCardContent {
+  padding: clamp(1.2rem, 3.2vw, 2rem) clamp(1.2rem, 4vw, 2.5rem) 2rem;
+  background-color: color-mix(in srgb, var(--card-color) 88%, #fffdf8);
+  background-image:
+    radial-gradient(#ffffff60 0.55px, transparent 0.8px),
+    linear-gradient(135deg, color-mix(in srgb, var(--card-color) 84%, #fffdf8), color-mix(in srgb, var(--card-color) 94%, #fffdf8));
+  background-size: 9px 9px, auto;
+}
+
+.site[data-style='card-deck'] .sampleCardContent h3 {
+  margin-bottom: 0.8rem;
+  color: #1d2a24;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.site[data-style='card-deck'] .sampleCardContent .description {
+  margin-top: 0.3rem;
+  color: #4d554f;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.65;
 }
 
 .sampleCardContent h3 {
@@ -1238,63 +1443,46 @@
   background: linear-gradient(145deg, color-mix(in srgb, var(--card-color) 78%, #fff), var(--card-color));
 }
 
-.spaceCard {
-  color: #f4f6ff;
-  background: #0a1020;
-  border: 1px solid #75e1ff88;
-  border-radius: 22px;
-  box-shadow: 0 18px 45px #0009, 0 0 24px #75e1ff24;
+.simpleCard {
+  background: #fffdf8;
+  border: 1px solid #e5e3dc;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px #0002;
 }
 
-.spaceCard .sampleCardVisual {
-  position: relative;
-  flex-basis: 48%;
-  background:
-    radial-gradient(1.5px 1.5px at 18% 20%, #fff 99%, transparent),
-    radial-gradient(1px 1px at 78% 32%, #ffffffcc 99%, transparent),
-    radial-gradient(1px 1px at 63% 78%, #ffffffbb 99%, transparent),
-    radial-gradient(circle at 50% 58%, #4e3b1a 0%, #13182a 32%, #070a13 75%);
+.simpleCard .sampleCardVisual {
+  flex-basis: 36%;
+  background: var(--card-color);
 }
 
-.spaceCard .sampleCardVisual::before {
-  position: absolute;
-  width: 55%;
-  aspect-ratio: 1.8;
-  content: '';
-  border: 1px solid #ffc94a99;
-  border-radius: 50%;
-  transform: rotate(-24deg);
-  box-shadow: 0 0 14px #ffc94a22;
+.simpleCard .sampleCardVisual img,
+.simpleCard .sampleCardArtwork {
+  width: min(42%, 120px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
-.spaceCard .sampleCardVisual img,
-.spaceCard .sampleCardArtwork {
-  z-index: 1;
-  border-color: #fff;
-  box-shadow: 0 0 24px #ffc94a66;
+.simpleCard .sampleCardArtwork {
+  color: #fffdf8;
+  font-family: var(--font-open-sans), 'Open Sans', sans-serif;
 }
 
-.spaceCard .sampleCardArtwork {
-  color: #fff;
-  background: radial-gradient(circle at 35% 30%, #fff4bd, #ffc94a 58%, #d47b1e);
+.simpleCard .sampleCardContent {
+  background: #fffdf8;
 }
 
-.spaceCard .sampleCardContent {
-  color: #f4f6ff;
-  background: linear-gradient(145deg, #111a2b, #080c16);
+.simpleCard .sampleCardContent h3 {
+  color: #202923;
+  text-align: left;
 }
 
-.spaceCard .sampleCardContent h3 {
-  color: #fff;
+.simpleCard .sampleCardContent .description {
+  color: #536058;
 }
 
-.spaceCard .sampleCardContent .description {
-  color: #c7d1e2;
-}
-
-.spaceCard .sampleCardContent .links a {
-  color: #17110a;
-  background: #ffc94a;
+.simpleCard .sampleCardContent .links a {
+  background: var(--card-color);
 }
 
 .ogCard {
