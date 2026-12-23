@@ -12,8 +12,10 @@ import RocketLaunchIcon from '@mui/icons-material/RocketLaunch'
 import SpaIcon from '@mui/icons-material/Spa'
 import WavingHandIcon from '@mui/icons-material/WavingHand'
 import { FaUserAstronaut } from 'react-icons/fa'
+import { RoughPanel, SketchIcon } from './RoughDoodle'
 import { siteConfig } from '@/data/site.config'
 import styles from './page.module.css'
+import pickerStyles from './styles/style-picker.module.css'
 
 const themeStyle = (template) => ({
   '--page-background': template.background,
@@ -227,6 +229,10 @@ const getCellColor = (cell, style, template) => {
 
 const getSampleIcon = (cell) => SAMPLE_CELL_ICONS[cell.id] || AutoAwesomeIcon
 const SampleIcon = ({ cell, style }) => {
+  if (style === 'comic-2') {
+    return <SketchIcon cellId={cell.id} dark={cell.id === 'CC'} className={styles.roughDoodle} />
+  }
+
   if (cell.id === 'CC' && style === 'spaced-out') {
     return <FaUserAstronaut />
   }
@@ -312,37 +318,37 @@ export default function HomePage() {
 
   if (!selectedStyle) {
     return (
-      <main className={styles.stylePicker}>
-        <p className={styles.eyebrow}>A Personal Grid Site</p>
+      <main className={pickerStyles.stylePicker}>
+        <p className={`${styles.eyebrow} ${pickerStyles.pickerEyebrow}`}>A Personal Grid Site</p>
         <h1>Choose your starting style</h1>
-        <p className={styles.pickerIntro}>Pick a look for {siteConfig.title}. You can change it any time.</p>
-        <div className={styles.styleChoices}>
+        <p className={pickerStyles.pickerIntro}>Pick a look for {siteConfig.title}. You can change it any time.</p>
+        <div className={pickerStyles.styleChoices}>
           {styleChoices.map((choice) => (
             <button
               key={choice.id}
-              className={styles.styleChoice}
+              className={pickerStyles.styleChoice}
               onClick={() => setSelectedStyle(choice.id)}
               aria-label={`Use ${choice.title} style`}
             >
-              <span className={`${styles.stylePreview} ${choice.id === 'card-deck'
-                ? styles.cardDeckPreview
+              <span className={`${pickerStyles.stylePreview} ${choice.id === 'card-deck'
+                ? pickerStyles.cardDeckPreview
                 : choice.id === 'on-a-mat'
-                  ? styles.onAMatPreview
+                  ? pickerStyles.onAMatPreview
                   : choice.id === 'classic-grid'
-                    ? styles.classicGridPreview
+                    ? pickerStyles.classicGridPreview
                     : choice.id === 'spaced-out'
-                      ? styles.spacedOutPreview
+                      ? pickerStyles.spacedOutPreview
                       : choice.id === 'simple'
-                        ? styles.simplePreview
+                        ? pickerStyles.simplePreview
                         : choice.id === 'periodic-table'
-                          ? styles.periodicTablePreview
+                          ? pickerStyles.periodicTablePreview
                         : choice.id === 'comic-2'
-                          ? styles.comic2Preview
-                        : styles.comicPreview}`} aria-hidden="true">
+                          ? pickerStyles.comic2Preview
+                        : pickerStyles.comicPreview}`} aria-hidden="true">
                 {Array.from({ length: 9 }, (_, index) => <span key={index} />)}
               </span>
-              <span className={styles.choiceTitle}>{choice.title}<span aria-hidden="true"> ↗</span></span>
-              <span className={styles.choiceDescription}>{choice.description}</span>
+              <span className={pickerStyles.choiceTitle}>{choice.title}<span aria-hidden="true"> ↗</span></span>
+              <span className={pickerStyles.choiceDescription}>{choice.description}</span>
             </button>
           ))}
         </div>
@@ -433,6 +439,9 @@ export default function HomePage() {
                   onClick={() => openCell(cell)}
                   aria-label={`Open ${cell.title}${cell.cards?.length > 1 ? `, ${cell.cards.length} cards` : ''}`}
                 >
+                  {selectedStyle === 'comic-2' && (
+                    <RoughPanel dark={cell.id === 'CC'} seed={cell.id.charCodeAt(0) + cell.id.charCodeAt(1)} className={styles.roughPanel} />
+                  )}
                   <span className={styles.cellId}>{CARDINAL_LABELS[cell.id] || cell.id}</span>
                   {selectedStyle === 'periodic-table' && (
                     <span className={styles.elementSymbol} aria-hidden="true">
