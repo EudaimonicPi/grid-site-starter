@@ -119,6 +119,19 @@ const COMIC_TEMPLATE = {
   aspectRatio: '3 / 2',
 }
 
+const COMIC_2_TEMPLATE = {
+  ...COMIC_TEMPLATE,
+  background: '#090909',
+  headerBackground: '#090909',
+  headerText: '#ffffff',
+  gridLine: '#090909',
+  cellBackground: '#ffffff',
+  centerBackground: '#111111',
+  centerText: '#ffffff',
+  accent: '#111111',
+  fontFamily: 'var(--font-shantell), "Comic Sans MS", cursive',
+}
+
 const COMIC_CELL_COLORS = {
   NW: '#b9a1d8',
   NC: '#ee9b9d',
@@ -129,6 +142,31 @@ const COMIC_CELL_COLORS = {
   SW: '#16a8af',
   SC: '#8ab944',
   SE: '#c7e7a6',
+}
+
+const PERIODIC_TABLE_TEMPLATE = {
+  ...siteConfig.template,
+  background: '#f3f5f2',
+  headerBackground: '#f3f5f2',
+  headerText: '#152d2b',
+  gridLine: '#f3f5f2',
+  cellBackground: '#d9eee5',
+  centerBackground: '#183f3a',
+  centerText: '#f6fbf8',
+  accent: '#e2a45c',
+  fontFamily: 'Arial, Helvetica, sans-serif',
+}
+
+const PERIODIC_TABLE_CELL_COLORS = {
+  NW: '#b8d98b',
+  NC: '#f2b4c3',
+  NE: '#f4c1ce',
+  CW: '#ef7777',
+  CC: '#3c8270',
+  CE: '#f2d474',
+  SW: '#88c6e8',
+  SC: '#b5d9e9',
+  SE: '#d7c2e8',
 }
 
 const SAMPLE_CELL_ICONS = {
@@ -156,6 +194,10 @@ const CARDINAL_LABELS = {
 }
 
 const getCellColor = (cell, style, template) => {
+  if (style === 'periodic-table') {
+    return PERIODIC_TABLE_CELL_COLORS[cell.id] || PERIODIC_TABLE_CELL_COLORS.NW
+  }
+
   if (style === 'classic-grid' || style === 'spaced-out' || style === 'simple') {
     if (style === 'spaced-out') {
       return SPACED_OUT_CELL_COLORS[cell.id] || SPACED_OUT_CELL_COLORS.NW
@@ -170,6 +212,10 @@ const getCellColor = (cell, style, template) => {
 
   if (style === 'comic') {
     return COMIC_CELL_COLORS[cell.id] || COMIC_CELL_COLORS.NW
+  }
+
+  if (style === 'comic-2') {
+    return '#ffffff'
   }
 
   if (style === 'on-a-mat') {
@@ -214,6 +260,16 @@ const styleChoices = [
     id: 'comic',
     title: 'Comic',
     description: 'A black canvas, pastel tile frames, hand-drawn headings, and presentation cards.',
+  },
+  {
+    id: 'comic-2',
+    title: 'Comic 2',
+    description: 'A monochrome sketchnote look with inked panels and a doodled center illustration.',
+  },
+  {
+    id: 'periodic-table',
+    title: 'Periodic Table',
+    description: 'A bright, scientific grid of element-like tiles, atomic numbers, and color-coded families.',
   },
   {
     id: 'spaced-out',
@@ -278,6 +334,10 @@ export default function HomePage() {
                       ? styles.spacedOutPreview
                       : choice.id === 'simple'
                         ? styles.simplePreview
+                        : choice.id === 'periodic-table'
+                          ? styles.periodicTablePreview
+                        : choice.id === 'comic-2'
+                          ? styles.comic2Preview
                         : styles.comicPreview}`} aria-hidden="true">
                 {Array.from({ length: 9 }, (_, index) => <span key={index} />)}
               </span>
@@ -300,8 +360,12 @@ export default function HomePage() {
     ? { ...siteConfig.template, ...SPACED_OUT_TEMPLATE }
     : selectedStyle === 'classic-grid'
     ? { ...siteConfig.template, ...CLASSIC_GRID_TEMPLATE }
+    : selectedStyle === 'periodic-table'
+      ? PERIODIC_TABLE_TEMPLATE
     : selectedStyle === 'comic'
       ? { ...siteConfig.template, ...COMIC_TEMPLATE }
+      : selectedStyle === 'comic-2'
+        ? COMIC_2_TEMPLATE
       : { ...siteConfig.template, centerBackground: COMIC_CELL_COLORS.CC, centerText: '#ffffff' }
   const theme = themeStyle(template)
   const modalCards = activeCell?.cards?.length ? activeCell.cards : activeCell ? [activeCell] : []
@@ -342,7 +406,7 @@ export default function HomePage() {
 
       <section className={styles.gridWrap} aria-label={`${siteConfig.title} site sections`}>
         <div className={styles.grid}>
-          {siteConfig.cells.map((cell) => {
+                {siteConfig.cells.map((cell) => {
             const hasCardStack = selectedStyle === 'card-deck' && cell.cards?.length > 1
 
             return (
@@ -370,12 +434,17 @@ export default function HomePage() {
                   aria-label={`Open ${cell.title}${cell.cards?.length > 1 ? `, ${cell.cards.length} cards` : ''}`}
                 >
                   <span className={styles.cellId}>{CARDINAL_LABELS[cell.id] || cell.id}</span>
-                  <span className={styles.cellTitle}>{cell.title}</span>
-                  {cell.image ? (
-                    <img className={styles.cellImage} src={cell.image} alt="" />
-                  ) : (
-                    <span className={styles.sampleArt} aria-hidden="true"><SampleIcon cell={cell} style={selectedStyle} /></span>
+                  {selectedStyle === 'periodic-table' && (
+                    <span className={styles.elementSymbol} aria-hidden="true">
+                      {cell.title.trim().split(/\s+/).map((word) => word[0]).join('').slice(0, 2).toUpperCase()}
+                    </span>
                   )}
+                  <span className={styles.cellTitle}>{cell.title}</span>
+                  {selectedStyle !== 'periodic-table' && cell.image ? (
+                    <img className={styles.cellImage} src={cell.image} alt="" />
+                  ) : selectedStyle !== 'periodic-table' ? (
+                    <span className={styles.sampleArt} aria-hidden="true"><SampleIcon cell={cell} style={selectedStyle} /></span>
+                  ) : null}
                   <span className={styles.openHint}>Explore <span aria-hidden="true">↗</span></span>
                 </button>
               </div>
@@ -383,15 +452,15 @@ export default function HomePage() {
           })}
         </div>
         <p className={styles.helper}>
-          {selectedStyle === 'spaced-out' ? 'Choose a planet to explore' : 'Choose a square to explore'}
+          {selectedStyle === 'spaced-out' ? 'Choose a planet to explore' : selectedStyle === 'periodic-table' ? 'Choose an element to explore' : 'Choose a square to explore'}
         </p>
       </section>
 
       {activeCell && (
-        <div className={`${styles.backdrop} ${selectedStyle === 'comic' ? styles.roxaneBackdrop : ''}`} onMouseDown={(event) => {
+        <div className={`${styles.backdrop} ${['comic', 'comic-2'].includes(selectedStyle) ? styles.roxaneBackdrop : ''}`} onMouseDown={(event) => {
           if (event.target === event.currentTarget) setActiveCell(null)
         }}>
-          <section className={`${styles.dialog} ${selectedStyle === 'comic' ? styles.roxaneDialog : ''}`} role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+          <section className={`${styles.dialog} ${['comic', 'comic-2'].includes(selectedStyle) ? styles.roxaneDialog : ''}`} role="dialog" aria-modal="true" aria-labelledby="dialog-title">
             <button className={styles.close} onClick={() => setActiveCell(null)} aria-label="Close">×</button>
             <h2 id="dialog-title">{activeCell.title}</h2>
             <div className={`${styles.cardDeck} ${isStackedDeck ? styles.stackedDeck : ''}`}>
@@ -404,7 +473,7 @@ export default function HomePage() {
                 return (
                   <article
                     key={`${cardData.cardTitle || cardData.title || activeCell.id}-${index}`}
-                    className={`${styles.sampleCard} ${selectedStyle === 'comic' ? styles.roxaneCard : selectedStyle === 'classic-grid' ? styles.ogCard : selectedStyle === 'spaced-out' ? styles.spaceCard : styles.givingCard} ${selectedStyle === 'card-deck' && activeCell.id === 'CC' ? styles.centerCard : ''} ${isActive ? styles.activeSampleCard : styles.stackedSampleCard}`}
+                    className={`${styles.sampleCard} ${['comic', 'comic-2'].includes(selectedStyle) ? styles.roxaneCard : selectedStyle === 'classic-grid' ? styles.ogCard : selectedStyle === 'spaced-out' ? styles.spaceCard : styles.givingCard} ${selectedStyle === 'card-deck' && activeCell.id === 'CC' ? styles.centerCard : ''} ${isActive ? styles.activeSampleCard : styles.stackedSampleCard}`}
                     style={{
                       '--card-color': ['simple', 'classic-grid'].includes(selectedStyle)
                         ? template.centerBackground
